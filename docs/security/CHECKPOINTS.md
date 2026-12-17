@@ -1,18 +1,26 @@
-﻿# Checkpoints
+﻿# Checkpoints — ALP
 
-**Statut :** Draft
+## Principe
 
-## Objectif
+Les checkpoints sont des points de contrôle cryptographiques créés périodiquement. Chaque checkpoint contient une racine Merkle et une signature.
 
-Checkpoints.
+## Création
 
-## Détails
+- Tous les 10 événements par projet.
+- Racine Merkle calculée sur les hashes des événements.
+- Signature HMAC-SHA256 avec la clé de signature.
 
-Documentation de CHECKPOINTS pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+## Stockage
 
----
+- Table `integrity_checkpoints`.
+- Stockage indépendant de la base principale (à terme, stockage externe / Object Lock).
 
-*Document ALP — à valider avant implémentation.*
+## Vérification
 
+- Recalculer la racine Merkle.
+- Vérifier la signature.
+- Comparer avec le checkpoint stocké.
 
+## Ancrage externe
 
+Pour une protection maximale, les checkpoints peuvent être ancrés dans un système externe (blockchain, TSA, stockage immuable).

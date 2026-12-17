@@ -1,18 +1,24 @@
-﻿# Chiffrement
+﻿# Chiffrement — ALP
 
-**Statut :** Draft
+## Communications
 
-## Objectif
+- TLS pour toutes les communications externes (HTTPS).
+- TLS entre services lorsque l'environnement l'exige.
 
-Chiffrement.
+## Données au repos
 
-## Détails
+- Chiffrement des bases de données (PostgreSQL).
+- Chiffrement des volumes Docker.
+- Protection des secrets.
 
-Documentation de ENCRYPTION pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+## Gestion des clés
 
----
+- Clés cryptographiques gérées par un KMS (Key Vault, AWS KMS).
+- Rotation des clés.
+- Sauvegarde sécurisée.
 
-*Document ALP — à valider avant implémentation.*
+## Implémentation
 
-
-
+- En développement : pas de chiffrement au repos (simplicité).
+- En production : chiffrement obligatoire.
+- Les secrets sont injectés via des variables d'environnement ou un gestionnaire de secrets.

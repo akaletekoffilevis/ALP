@@ -1,18 +1,31 @@
-﻿# Masquage des données
+﻿# Masquage des données — ALP
 
-**Statut :** Draft
+## Principe
 
-## Objectif
+Les données sensibles sont masquées ou exclues selon les politiques définies avant la persistance.
 
-Masquage.
+## Champs masqués par défaut
 
-## Détails
+- password
+- accessToken
+- secret
+- token
+- apiKey
+- creditCard
 
-Documentation de DATA MASKING pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+## Configuration
 
----
+Configurable par politique (Policy Service) :
+- `MaskSensitiveFields` : activer/désactiver le masquage.
+- `RedactedFields` : liste des champs à masquer (séparés par des virgules).
 
-*Document ALP — à valider avant implémentation.*
+## Application
 
+- Le masquage est appliqué dans le Processing Service.
+- Les anciennes et nouvelles valeurs sont limitées aux champs autorisés.
+- Les champs sensibles sont remplacés par "***".
 
+## Vérification
 
+- Tests de masquage des données.
+- Audit des politiques de masquage.

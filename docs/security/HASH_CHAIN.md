@@ -1,18 +1,21 @@
-﻿# Chaîne de hachage
+﻿# Chaîne de hachage — ALP
 
-**Statut :** Draft
+## Principe
 
-## Objectif
+Chaque événement d'audit inclut le hash de l'événement précédent, formant une chaîne de hachage. La modification d'un événement est détectable.
 
-Hash chain.
+## Implémentation
 
-## Détails
+- Algorithme : SHA-256.
+- Chaque IntegrityRecord stocke `EventHash` et `PreviousHash`.
+- Le `PreviousHash` est le hash de l'événement précédent pour le même projet.
 
-Documentation de HASH CHAIN pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+## Vérification
 
----
+- Recalculer le hash de chaque événement.
+- Vérifier que le `PreviousHash` correspond au hash de l'événement précédent.
+- Détecter toute rupture de chaîne.
 
-*Document ALP — à valider avant implémentation.*
+## Limites
 
-
-
+Un simple hash chain stocké dans la même base ne suffit pas contre un attaquant avec accès privilégié. D'où l'utilisation de checkpoints signés et d'ancrage externe.
