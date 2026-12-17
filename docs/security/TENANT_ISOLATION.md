@@ -1,18 +1,25 @@
-﻿# Isolation des tenants
+﻿# Isolation des tenants — ALP
 
-**Statut :** Draft
+## Principe
 
-## Objectif
+Un utilisateur ne doit jamais pouvoir consulter les événements d'une organisation à laquelle il n'a pas accès.
 
-Isolation.
+## Application
 
-## Détails
+- **API** : chaque requête filtre par tenant_id.
+- **Services métier** : vérification des permissions par organisation.
+- **Stockage** : isolation logique par tenant_id dans les requêtes.
+- **RabbitMQ** : les messages incluent le tenant_id.
 
-Documentation de TENANT ISOLATION pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+## Vérification
 
----
+- Tests d'isolation entre organisations.
+- Revue de code pour les requêtes sans filtre tenant.
+- Audit des accès.
 
-*Document ALP — à valider avant implémentation.*
+## Mesures
 
-
-
+- RBAC par organisation.
+- Contrôle d'accès par projet.
+- Journalisation des accès sensibles.
+- Tests automatisés d'isolation.
