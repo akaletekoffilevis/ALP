@@ -129,7 +129,24 @@ public class StorageConsumer : BackgroundService
                             occurredAt = DateTime.UtcNow,
                             producer = "alp-storage-service",
                             correlationId = evt.CorrelationId,
-                            data = new { eventId = eventIdStr, tenantId = tenantId.ToString(), applicationId = appId.ToString(), persistedAt = DateTime.UtcNow, storageReference = eventIdStr }
+                            data = new
+                            {
+                                eventId = eventIdStr,
+                                tenantId = tenantId.ToString(),
+                                projectId = projectId.ToString(),
+                                applicationId = appId.ToString(),
+                                environment = evt.Environment,
+                                actorId = evt.ActorId,
+                                action = evt.Action,
+                                resourceType = evt.ResourceType,
+                                resourceId = evt.ResourceId,
+                                outcome = evt.Outcome,
+                                occurredAt = evt.OccurredAt,
+                                correlationId = evt.CorrelationId,
+                                payload = evt.PayloadJson,
+                                persistedAt = DateTime.UtcNow,
+                                storageReference = eventIdStr
+                            }
                         })
                     });
 
