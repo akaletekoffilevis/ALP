@@ -115,6 +115,21 @@ public class StorageConsumer : BackgroundService
                     };
                     db.Events.Add(evt);
 
+                    // Store field-level changes
+                    if (data.TryGetProperty("payload", out var payloadEl) && payloadEl.TryGetProperty("data", out var dataEl) && dataEl.TryGetProperty("changes", out var changesEl) && changesEl.ValueKind == JsonValueKind.Object)
+                    {
+                        foreach (var prop in changesEl.EnumerateObject())
+                        {
+                            db.Changes.Add(new AuditChange
+                            {
+                                EventId = eventId,
+                                FieldName = prop.Name,
+                                OldValue = prop.Value.TryGetProperty("old", out var oldV) ? oldV.ToString() : null,
+                                NewValue = prop.Value.TryGetProperty("new", out var newV) ? newV.ToString() : null
+                            });
+                        }
+                    }
+
                     // Outbox for audit.event.persisted
                     db.Outbox.Add(new StorageOutbox
                     {
