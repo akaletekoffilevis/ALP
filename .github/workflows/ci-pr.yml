@@ -32,14 +32,4 @@ jobs:
         run: |
           npx @redocly/cli lint contracts/openapi/*.yaml || true
 
-  security:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      security-events: write
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Run CodeQL
-        uses: github/codeql-action/analyze@v3
-        with:
-          languages: csharp
+  # CodeQL is handled by codeql.yml workflow (init + autobuild + analyze)
