@@ -1,18 +1,34 @@
-﻿# Docker
+﻿# Docker — ALP
 
-**Statut :** Draft
+## Images
 
-## Objectif
+Chaque microservice possède son propre Dockerfile (multi-stage build).
 
-Docker.
+- **Build stage** : `mcr.microsoft.com/dotnet/sdk:10.0`
+- **Runtime stage** : `mcr.microsoft.com/dotnet/aspnet:10.0`
+- Installation de `curl` pour les healthchecks.
 
-## Détails
+## Construction
 
-Documentation de DOCKER pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+```bash
+docker compose build
+```
 
----
+## Démarrage
 
-*Document ALP — à valider avant implémentation.*
+```bash
+docker compose up -d
+```
 
+## Healthchecks
 
+Chaque service expose `/health` et possède un healthcheck Docker.
 
+## Volumes
+
+- `pgdata` : données PostgreSQL.
+- `rabbitdata` : données RabbitMQ.
+
+## Réseau
+
+Tous les services partagent le réseau `alp_default` (Docker Compose).

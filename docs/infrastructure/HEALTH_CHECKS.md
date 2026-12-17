@@ -1,18 +1,32 @@
-﻿# Health checks
+﻿# Health Checks — ALP
 
-**Statut :** Draft
+## Endpoint
 
-## Objectif
+Chaque service expose `/health` :
 
-Santé des services.
+```json
+{ "status": "healthy", "service": "identity" }
+```
 
-## Détails
+## Docker
 
-Documentation de HEALTH CHECKS pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+Chaque service possède un healthcheck Docker :
 
----
+```yaml
+healthcheck:
+  test: ["CMD-SHELL", "curl -f http://localhost:8080/health || exit 1"]
+  interval: 10s
+  timeout: 5s
+  retries: 5
+```
 
-*Document ALP — à valider avant implémentation.*
+## Vérification
 
+```bash
+curl http://localhost:5101/health
+docker compose ps
+```
 
+## Statut
 
+Tous les services sont healthy en production Docker.

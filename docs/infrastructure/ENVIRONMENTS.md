@@ -1,18 +1,26 @@
-﻿# Environnements
+﻿# Environnements — ALP
 
-**Statut :** Draft
+## Development
 
-## Objectif
+- Local, Docker Compose.
+- PostgreSQL, RabbitMQ, services sur localhost.
+- Secrets via User Secrets ou variables d'environnement.
 
-Environnements.
+## Staging
 
-## Détails
+- Validation pré-production.
+- Infrastructure similaire à la production.
+- Tests d'intégration et de charge.
 
-Documentation de ENVIRONMENTS pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+## Production
 
----
+- Environnement réel.
+- TLS obligatoire.
+- Secrets protégés (Key Vault/KMS).
+- Bases sauvegardées.
+- Broker durable.
+- Migrations maîtrisées.
 
-*Document ALP — à valider avant implémentation.*
+## Différences
 
-
-
+Les secrets, bases de données et clés cryptographiques sont distincts par environnement.

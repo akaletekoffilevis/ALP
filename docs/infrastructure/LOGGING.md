@@ -1,18 +1,32 @@
-﻿# Logging
+﻿# Logging — ALP
 
-**Statut :** Draft
+## Principe
 
-## Objectif
+Logging structuré avec `Microsoft.Extensions.Logging`. Niveau configurable via `ALP_LOG_LEVEL`.
 
-Logs techniques.
+## Séparation
 
-## Détails
+- **Logs techniques** : pour le diagnostic et l'exploitation.
+- **Audit logs** : événements d'audit des applications clientes (stockés dans ALP).
 
-Documentation de LOGGING pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+Les logs techniques ne remplacent pas les événements d'audit.
 
----
+## Niveaux
 
-*Document ALP — à valider avant implémentation.*
+- `Information` : par défaut.
+- `Debug` : développement.
+- `Warning` : avertissements.
+- `Error` : erreurs.
 
+## Configuration
 
-
+```json
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  }
+}
+```
