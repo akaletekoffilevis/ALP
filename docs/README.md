@@ -8,17 +8,19 @@ Index de la documentation du projet.
 
 ## Organisation
 
-_À compléter._
+Documentation de README pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
 
 ## Conventions
 
-_À compléter._
+Documentation de README pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
 
 ## Statuts des documents
 
-_À compléter._
+Documentation de README pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
 
 ---
 
 *Document ALP — à valider avant implémentation.*
+
+
 

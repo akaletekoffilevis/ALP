@@ -1,35 +1,36 @@
-# CI/CD — ALP
+﻿# CI/CD â€” ALP
 
-Documentation de la chaîne d'intégration et de déploiement continus.
+Documentation de la chaÃ®ne d'intÃ©gration et de dÃ©ploiement continus.
 
 ## Workflows
 
-| Workflow | Fichier | Rôle |
+| Workflow | Fichier | RÃ´le |
 |---|---|---|
-| CI - Pull Request | `.github/workflows/ci-pr.yml` | Vérifier chaque PR |
-| CI - Main | `.github/workflows/ci-main.yml` | Vérifier la branche principale |
-| CodeQL | `.github/workflows/codeql.yml` | Analyse statique de sécurité |
-| Dependency Review | `.github/workflows/dependency-review.yml` | Vérifier les dépendances |
+| CI - Pull Request | `.github/workflows/ci-pr.yml` | VÃ©rifier chaque PR |
+| CI - Main | `.github/workflows/ci-main.yml` | VÃ©rifier la branche principale |
+| CodeQL | `.github/workflows/codeql.yml` | Analyse statique de sÃ©curitÃ© |
+| Dependency Review | `.github/workflows/dependency-review.yml` | VÃ©rifier les dÃ©pendances |
 | Docker Build | `.github/workflows/docker-build.yml` | Construire les images |
 
-Workflows réutilisables : `.github/workflows/reusable/`.
+Workflows rÃ©utilisables : `.github/workflows/reusable/`.
 
 ## Principes
 
-- Un microservice = un cycle de build/test/déploiement indépendant.
-- Un contrat partagé = validation automatique avant intégration.
-- Aucun déploiement en production sans validation des tests et contrôle de sécurité.
+- Un microservice = un cycle de build/test/dÃ©ploiement indÃ©pendant.
+- Un contrat partagÃ© = validation automatique avant intÃ©gration.
+- Aucun dÃ©ploiement en production sans validation des tests et contrÃ´le de sÃ©curitÃ©.
 - Permissions minimales des workflows (`GITHUB_TOKEN`).
-- Actions tierces épinglées sur des SHA complets.
-- Branche `main` protégée (PR obligatoire, 1 review).
+- Actions tierces Ã©pinglÃ©es sur des SHA complets.
+- Branche `main` protÃ©gÃ©e (PR obligatoire, 1 review).
 
-## Sécurité
+## SÃ©curitÃ©
 
-- CodeQL activé.
+- CodeQL activÃ©.
 - Dependabot (voir `.github/dependabot.yml`).
-- Secret scanning activé par défaut sur GitHub.
-- OIDC à privilégier pour les déploiements cloud.
+- Secret scanning activÃ© par dÃ©faut sur GitHub.
+- OIDC Ã  privilÃ©gier pour les dÃ©ploiements cloud.
 
-## Évolutions
+## Ã‰volutions
 
-Ajouter progressivement : tests d'intégration, Docker publish, deploy staging/production, release management. Voir [docs/ci-cd/](docs/ci-cd/).
+Ajouter progressivement : tests d'intÃ©gration, Docker publish, deploy staging/production, release management. Voir [docs/ci-cd/](docs/ci-cd/).
+

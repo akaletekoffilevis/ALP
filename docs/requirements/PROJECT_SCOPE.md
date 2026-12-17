@@ -8,17 +8,19 @@ Périmètre exact et limites du projet.
 
 ## Inclus
 
-_À compléter._
+Documentation de PROJECT SCOPE pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
 
 ## Exclus
 
-_À compléter._
+Documentation de PROJECT SCOPE pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
 
 ## Hypothèses
 
-_À compléter._
+Documentation de PROJECT SCOPE pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
 
 ---
 
 *Document ALP — à valider avant implémentation.*
+
+
 

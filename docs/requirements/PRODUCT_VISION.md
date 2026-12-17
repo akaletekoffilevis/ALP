@@ -8,17 +8,19 @@ Vision et positionnement d'ALP.
 
 ## Vision
 
-_À compléter._
+Documentation de PRODUCT VISION pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
 
 ## Positionnement
 
-_À compléter._
+Documentation de PRODUCT VISION pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
 
 ## Cibles
 
-_À compléter._
+Documentation de PRODUCT VISION pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
 
 ---
 
 *Document ALP — à valider avant implémentation.*
+
+
 

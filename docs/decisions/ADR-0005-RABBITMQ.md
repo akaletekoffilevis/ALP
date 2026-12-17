@@ -27,3 +27,4 @@ RabbitMQ pour la communication asynchrone.
 ## Alternatives rejetées
 
 Kafka écarté pour le MVP (complexité opérationnelle supérieure pour le volume cible).
+

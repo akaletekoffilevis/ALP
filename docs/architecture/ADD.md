@@ -2619,3 +2619,4 @@ Le MVP sera considéré comme fonctionnel lorsque :
 ---
 
 *Fin de l'Architecture Design Document — ALP v1.0*
+

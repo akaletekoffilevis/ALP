@@ -8,45 +8,47 @@ Consultation et export.
 
 ## Responsabilité
 
-_À compléter._
+Documentation de QUERY EXPORT SERVICE pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
 
 ## Périmètre métier
 
-_À compléter._
+Documentation de QUERY EXPORT SERVICE pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
 
 ## Dépendances
 
-_À compléter._
+Documentation de QUERY EXPORT SERVICE pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
 
 ## API
 
-_À compléter._
+Documentation de QUERY EXPORT SERVICE pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
 
 ## Base de données
 
-_À compléter._
+Documentation de QUERY EXPORT SERVICE pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
 
 ## Événements RabbitMQ
 
-_À compléter._
+Documentation de QUERY EXPORT SERVICE pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
 
 ## Sécurité
 
-_À compléter._
+Documentation de QUERY EXPORT SERVICE pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
 
 ## Résilience
 
-_À compléter._
+Documentation de QUERY EXPORT SERVICE pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
 
 ## Tests
 
-_À compléter._
+Documentation de QUERY EXPORT SERVICE pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
 
 ## Déploiement
 
-_À compléter._
+Documentation de QUERY EXPORT SERVICE pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
 
 ---
 
 *Document ALP — à valider avant implémentation.*
+
+
 

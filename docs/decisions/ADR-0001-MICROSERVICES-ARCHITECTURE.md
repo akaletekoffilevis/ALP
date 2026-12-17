@@ -37,3 +37,4 @@ Adopter une architecture microservices dès le départ.
 ## Alternatives rejetées
 
 Le monolithe modulaire a été rejeté car il ne permet pas l'évolution et la mise à l'échelle ciblées requises par le produit.
+

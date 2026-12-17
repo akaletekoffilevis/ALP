@@ -48,3 +48,4 @@ Voir `infrastructure/rabbitmq/definitions/definitions.json` pour la configuratio
 ## Statut
 
 Configuré et opérationnel (Docker).
+
