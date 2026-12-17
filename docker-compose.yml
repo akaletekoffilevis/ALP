@@ -228,6 +228,25 @@ services:
       timeout: 5s
       retries: 5
 
+  policy-service:
+    build:
+      context: ./services/policy-service
+      dockerfile: Dockerfile
+    container_name: alp-policy-service
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__PolicyDb: "Host=postgres;Port=5432;Database=alp_policy;Username=alp;Password=alp"
+    ports:
+      - "5104:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   pgdata:
   rabbitdata:
