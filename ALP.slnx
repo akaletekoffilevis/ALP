@@ -20,6 +20,9 @@
   <Folder Name="/services/ingestion-service/src/">
     <Project Path="services/ingestion-service/src/Alp.Ingestion/Alp.Ingestion.csproj" />
   </Folder>
+  <Folder Name="/services/ingestion-service/tests/">
+    <Project Path="services/ingestion-service/tests/Alp.Ingestion.Tests/Alp.Ingestion.Tests.csproj" />
+  </Folder>
   <Folder Name="/services/integrity-service/" />
   <Folder Name="/services/integrity-service/src/">
     <Project Path="services/integrity-service/src/Alp.Integrity/Alp.Integrity.csproj" />
