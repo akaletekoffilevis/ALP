@@ -1,18 +1,28 @@
-﻿# CI/CD
+﻿# CI/CD — ALP
 
-**Statut :** Draft
+## Workflows GitHub Actions
 
-## Objectif
+| Workflow | Fichier | Rôle |
+|---|---|---|
+| CI - Pull Request | `ci-pr.yml` | Vérifier chaque PR |
+| CI - Main | `ci-main.yml` | Vérifier la branche principale |
+| CodeQL | `codeql.yml` | Analyse statique de sécurité |
+| Dependency Review | `dependency-review.yml` | Vérifier les dépendances |
+| Docker Build | `docker-build.yml` | Construire les images |
 
-Pipeline CI/CD.
+## Workflows réutilisables
 
-## Détails
+- `reusable/dotnet-build.yml` : compilation .NET.
 
-Documentation de CI CD pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+## Principes
 
----
+- Un microservice = un cycle de build/test/déploiement indépendant.
+- Un contrat partagé = validation automatique.
+- Aucun déploiement en production sans validation des tests.
+- Permissions minimales des workflows.
+- Actions tierces épinglées sur des SHA complets.
+- Branche `main` protégée.
 
-*Document ALP — à valider avant implémentation.*
+## Dependabot
 
-
-
+Configuration dans `.github/dependabot.yml` pour NuGet, npm, Docker, GitHub Actions.

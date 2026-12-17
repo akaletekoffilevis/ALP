@@ -1,18 +1,25 @@
-﻿# Stockage objet
+﻿# Stockage objet — ALP
 
-**Statut :** Draft
+## Utilisation
 
-## Objectif
+Stockage compatible S3 pour :
+- Archives d'audit.
+- Exports signés.
+- Preuves d'intégrité.
+- Checkpoints externes.
+- Rapports de vérification.
 
-Object storage.
+## Technologie
 
-## Détails
+- **Dev** : MinIO.
+- **Prod** : AWS S3, Azure Blob, ou équivalent.
 
-Documentation de OBJECT STORAGE pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+## Configuration
 
----
+```yaml
+OBJECT_STORAGE_ENDPOINT=http://object-storage:9000
+```
 
-*Document ALP — à valider avant implémentation.*
+## Archivage immuable
 
-
-
+Pour les archives critiques, utiliser Object Lock / WORM lorsque l'infrastructure le permet.
