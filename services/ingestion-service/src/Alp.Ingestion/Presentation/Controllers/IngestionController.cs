@@ -26,6 +26,21 @@ public class IngestionController : ControllerBase
         return result;
     }
 
+    [HttpGet("audit/receipts/{receiptId:guid}")]
+    public async Task<IActionResult> GetReceipt(Guid receiptId)
+    {
+        var record = await _db.Records.FindAsync(receiptId);
+        if (record is null) return NotFound();
+        return Ok(new
+        {
+            receiptId = record.Id,
+            eventId = record.EventId,
+            status = record.Status,
+            receivedAt = record.ReceivedAt,
+            rejectionReason = record.RejectionReason
+        });
+    }
+
     [HttpPost("audit/events/batch")]
     public async Task<IActionResult> IngestBatch([FromBody] BatchRequest req)
     {
