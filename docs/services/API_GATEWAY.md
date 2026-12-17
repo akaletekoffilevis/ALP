@@ -1,52 +1,41 @@
-﻿# API Gateway
-
-**Statut :** Draft
-
-## Objectif
-
-Routage et sécurité des requêtes.
+﻿# API Gateway — ALP
 
 ## Responsabilité
 
-_À compléter._
+Point d'entrée unique des requêtes externes. Routage, authentification, rate limiting.
 
 ## Périmètre métier
 
-_À compléter._
+- Routage HTTP vers les microservices (YARP).
+- Propagation des identifiants de corrélation.
+- Gestion des versions d'API.
+- Centralisation des erreurs HTTP.
 
 ## Dépendances
 
-_À compléter._
+- Yarp.ReverseProxy
+- Tous les microservices ALP
 
-## API
+## Routes configurées
 
-_À compléter._
-
-## Base de données
-
-_À compléter._
-
-## Événements RabbitMQ
-
-_À compléter._
-
-## Sécurité
-
-_À compléter._
-
-## Résilience
-
-_À compléter._
-
-## Tests
-
-_À compléter._
+| Route publique | Service cible |
+|---|---|
+| `/api/v1/auth/*` | Identity |
+| `/api/v1/users/*` | Identity |
+| `/api/v1/organizations/*` | Tenant |
+| `/api/v1/projects/*` | Tenant |
+| `/api/v1/audit/events` (POST) | Ingestion |
+| `/api/v1/audit/events/*` (GET) | Query |
+| `/api/v1/audit/resources/*` | Query |
+| `/api/v1/audit/actors/*` | Query |
+| `/api/v1/audit/correlations/*` | Query |
+| `/api/v1/integrity/*` | Integrity |
+| `/api/v1/policies/*` | Policy |
 
 ## Déploiement
 
-_À compléter._
+Port : 5000 (dev). Dockerfile multi-stage. Healthcheck `/health`.
 
----
+## Statut
 
-*Document ALP — à valider avant implémentation.*
-
+Implémenté et testé. Container healthy.
