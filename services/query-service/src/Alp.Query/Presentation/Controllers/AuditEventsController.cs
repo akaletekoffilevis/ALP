@@ -2,6 +2,7 @@ using Alp.Query.Domain.Entities;
 using Alp.Query.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Text;
 
 namespace Alp.Query.Presentation.Controllers;
 
@@ -82,5 +83,29 @@ public class AuditEventsController : ControllerBase
             .OrderBy(e => e.OccurredAt)
             .ToListAsync();
         return Ok(items);
+    }
+
+    [HttpGet("export")]
+    public async Task<IActionResult> Export([FromQuery] string format = "JSON", [FromQuery] Guid? projectId = null, [FromQuery] DateTime? from = null, [FromQuery] DateTime? to = null)
+    {
+        var q = _db.Projections.AsQueryable();
+        if (projectId.HasValue) q = q.Where(e => e.ProjectId == projectId.Value);
+        if (from.HasValue) q = q.Where(e => e.OccurredAt >= from.Value);
+        if (to.HasValue) q = q.Where(e => e.OccurredAt <= to.Value);
+
+        var items = await q.OrderByDescending(e => e.OccurredAt).ToListAsync();
+
+        if (format.ToUpper() == "CSV")
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("id,action,actorId,resourceType,resourceId,outcome,occurredAt,correlationId");
+            foreach (var e in items)
+            {
+                sb.AppendLine($"{e.Id},{e.Action},{e.ActorId},{e.ResourceType},{e.ResourceId},{e.Outcome},{e.OccurredAt:O},{e.CorrelationId}");
+            }
+            return File(Encoding.UTF8.GetBytes(sb.ToString()), "text/csv", "audit-export.csv");
+        }
+
+        return Ok(new { items, totalItems = items.Count, exportedAt = DateTime.UtcNow });
     }
 }
