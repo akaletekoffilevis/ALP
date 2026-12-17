@@ -247,6 +247,25 @@ services:
       timeout: 5s
       retries: 5
 
+  reporting-service:
+    build:
+      context: ./services/reporting-service
+      dockerfile: Dockerfile
+    container_name: alp-reporting-service
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__ReportingDb: "Host=postgres;Port=5432;Database=alp_reporting;Username=alp;Password=alp"
+    ports:
+      - "5109:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   pgdata:
   rabbitdata:
