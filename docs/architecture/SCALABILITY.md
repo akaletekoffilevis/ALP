@@ -1,22 +1,23 @@
-﻿# Montée en charge
+﻿# Scalability — ALP
 
-**Statut :** Draft
+## Stratégie
 
-## Objectif
+- **Montée en charge horizontale** pour les services sollicités (Ingestion, Processing, Query).
+- **Partitionnement temporel** des événements (mensuel) pour les grandes tables.
+- **Indexation** adaptée aux filtres les plus utilisés.
+- **Kubernetes** à terme si justifié par la charge et les besoins d'exploitation.
 
-Stratégie de scalabilité.
+## Services à scaler
 
-## Horizontale
+| Service | Stratégie |
+|---|---|
+| Ingestion | Instances multiples derrière un load balancer |
+| Processing | Plusieurs consommateurs RabbitMQ |
+| Query | Instances indépendantes selon la charge de recherche |
+| Storage | Partitionnement et optimisation des écritures |
+| Integrity | Vérification asynchrone par lots |
+| Gateway | Instances multiples derrière un répartiteur de charge |
 
-Documentation de SCALABILITY pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+## Principe
 
-## Verticale
-
-Documentation de SCALABILITY pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
-
----
-
-*Document ALP — à valider avant implémentation.*
-
-
-
+Ne pas introduire Kubernetes dès le premier jour si Docker Compose suffit. L'architecture doit néanmoins être compatible avec une migration ultérieure.

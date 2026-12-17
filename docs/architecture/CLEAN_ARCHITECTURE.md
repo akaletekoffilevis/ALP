@@ -1,22 +1,32 @@
-﻿# Clean Architecture
+﻿# Clean Architecture — ALP
 
-**Statut :** Draft
+## Organisation
 
-## Objectif
+Chaque microservice suit une organisation en couches :
 
-Organisation interne des microservices.
+```
+Service/
+├── Domain/          # Entités, value objects, enums, events, exceptions, interfaces
+├── Application/     # Use cases, commands, queries, DTOs, validators, interfaces
+├── Infrastructure/  # Persistence, messaging, security, external services, configurations
+├── Presentation/    # Controllers, middleware, filters, extensions
+└── Tests/           # Unit, integration, contract
+```
 
-## Couches
+## Règle de dépendance
 
-Documentation de CLEAN ARCHITECTURE pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+- **Domain** : ne dépend d'aucune couche externe.
+- **Application** : dépend de Domain.
+- **Infrastructure** : implémente les interfaces définies par les couches internes.
+- **Presentation** : expose les fonctionnalités et appelle Application.
 
-## Dépendances
+## Principes
 
-Documentation de CLEAN ARCHITECTURE pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+- Les détails d'infrastructure ne contaminent pas les règles métier.
+- Les entités de domaine sont pures (pas de dépendances framework).
+- Les interfaces sont définies dans Domain/Application, implémentées dans Infrastructure.
+- La testabilité est maximale (mocking des interfaces).
 
----
+## Vérification
 
-*Document ALP — à valider avant implémentation.*
-
-
-
+La règle de dépendance est vérifiée en CI (analyse des références de projet).

@@ -1,22 +1,32 @@
-﻿# Gestion des pannes
+﻿# Failure Handling — ALP
 
-**Statut :** Draft
+## Stratégie de résilience
 
-## Objectif
+- **Retry** : avec backoff exponentiel pour les erreurs temporaires.
+- **Circuit breaker** : pour les dépendances externes.
+- **Dead Letter Queues** : pour les messages en échec définitif.
+- **Idempotence** : traitement unique d'un message.
+- **Reprise après incident** : conservation des événements en attente, reprise des traitements.
+- **Gestion des interruptions du broker** : files durables, messages persistants.
+- **Timeout** : par appel, pour éviter les blocages.
 
-Gestion des pannes et dépendances.
+## Gestion des erreurs par service
 
-## Résilience
+| Service | Erreur | Mesure |
+|---|---|---|
+| Ingestion | Publication échouée | Pas d'accusé d'acceptation, retry |
+| Processing | Traitement échoué | Nack + requeue, Dead Letter Queue |
+| Storage | Persistance échouée | Rollback transaction, retry |
+| Outbox | Publication échouée | Conservation du message, retry périodique |
 
-Documentation de FAILURE HANDLING pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+## États d'erreur
+
+- Erreurs temporaires : retry automatique.
+- Erreurs permanentes : Dead Letter Queue, inspection manuelle.
+- Erreurs de validation : rejet explicite avec code d'erreur.
 
 ## Reprise
 
-Documentation de FAILURE HANDLING pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
-
----
-
-*Document ALP — à valider avant implémentation.*
-
-
-
+- Les messages Outbox non publiés sont repris par le background service.
+- Les messages en Dead Letter Queue sont inspectables et réinjectables.
+- Les services sont redémarrables indépendamment.
