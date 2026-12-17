@@ -1,24 +1,33 @@
-﻿# Support
+﻿# Support — ALP
 
-**Statut :** Draft
+## Comment obtenir de l'aide
 
-## Objectif
+- **Documentation** : voir [README.md](README.md) et [docs/](docs/).
+- **Issues GitHub** : https://github.com/akaletekoffilevis/ALP/issues
+- **Discussions** : https://github.com/akaletekoffilevis/ALP/discussions
 
-Comment obtenir de l'aide et signaler un problème.
+## Signaler un bug
 
-## Canaux
+Utiliser le template [Bug report](.github/ISSUE_TEMPLATE/bug_report.md).
 
-_À compléter._
+## Proposer une fonctionnalité
+
+Utiliser le template [Feature request](.github/ISSUE_TEMPLATE/feature_request.md).
+
+## Signaler une vulnérabilité
+
+Voir [SECURITY.md](SECURITY.md). Ne pas ouvrir d'issue publique.
 
 ## FAQ
 
-_À compléter._
+### ALP est-il une plateforme d'observabilité générale ?
 
-## Signalement de bug
+Non. ALP est spécialisé dans les journaux d'audit. Voir section 4 du cahier des charges.
 
-_À compléter._
+### Quelles versions de .NET sont supportées ?
 
----
+.NET 10 LTS (supporté jusqu'en novembre 2028).
 
-*Document ALP — à valider avant implémentation.*
+### Comment contribuer ?
 
+Voir [CONTRIBUTING.md](CONTRIBUTING.md).

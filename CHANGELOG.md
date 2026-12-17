@@ -1,20 +1,23 @@
 ﻿# Changelog
 
-**Statut :** Draft
+Toutes les modifications notables du projet sont documentées ici.
 
-## Objectif
+Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/) et le versionnement suit [Semantic Versioning](https://semver.org/lang/fr/).
 
-Historique des versions et modifications.
+## [Unreleased]
 
-## Non publié
+### Added
+- Structure du monorepo ALP.
+- Documentation complète (cahier des charges, ADD, 205 fichiers .md).
+- 11 microservices .NET 10 (squelettes).
+- Service Identity : entités, DbContext, migration, AuthController (register/login JWT), seed des rôles.
+- Contrats : JSON Schema audit-event v1, OpenAPI ingestion.
+- 11 ADR.
+- Conventions : CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, templates GitHub.
+- Dépôt public GitHub + branches main/develop.
 
-_À compléter._
+### Changed
 
-## Format
+### Fixed
 
-_À compléter._
-
----
-
-*Document ALP — à valider avant implémentation.*
-
+### Removed
