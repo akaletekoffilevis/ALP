@@ -13,6 +13,9 @@
   <Folder Name="/services/identity-service/src/">
     <Project Path="services/identity-service/src/Alp.Identity/Alp.Identity.csproj" />
   </Folder>
+  <Folder Name="/services/identity-service/tests/">
+    <Project Path="services/identity-service/tests/Alp.Identity.Tests/Alp.Identity.Tests.csproj" />
+  </Folder>
   <Folder Name="/services/ingestion-service/" />
   <Folder Name="/services/ingestion-service/src/">
     <Project Path="services/ingestion-service/src/Alp.Ingestion/Alp.Ingestion.csproj" />
