@@ -1,4 +1,9 @@
 <Solution>
+  <Folder Name="/sdks/" />
+  <Folder Name="/sdks/dotnet/" />
+  <Folder Name="/sdks/dotnet/src/">
+    <Project Path="sdks/dotnet/src/Alp.Sdk.DotNet/Alp.Sdk.DotNet.csproj" />
+  </Folder>
   <Folder Name="/services/" />
   <Folder Name="/services/api-gateway/" />
   <Folder Name="/services/api-gateway/src/">
