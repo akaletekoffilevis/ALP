@@ -1,22 +1,22 @@
-﻿# Rôles utilisateurs
-
-**Statut :** Draft
-
-## Objectif
-
-Administrateurs, développeurs, auditeurs et autres utilisateurs.
+﻿# Rôles utilisateurs — ALP
 
 ## Rôles
 
-Documentation de USER ROLES pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+| Rôle | Permissions principales |
+|---|---|
+| Platform Super Admin | Administration globale de la plateforme |
+| Organization Owner | Propriétaire d'une organisation |
+| Organization Admin | Administration de l'organisation |
+| Security Auditor | Consultation et vérification des journaux |
+| Project Admin | Administration d'un projet |
+| Developer | Gestion des intégrations |
+| Viewer | Consultation limitée |
+| Service Account | Transmission d'événements |
 
 ## Permissions
 
-Documentation de USER ROLES pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+Les permissions sont granulaires et configurables. Exemples : tenant.read, project.create, audit.events.read, audit.events.export, integrity.verify, policy.read, report.create.
 
----
+## Isolation
 
-*Document ALP — à valider avant implémentation.*
-
-
-
+Un utilisateur ne peut accéder qu'aux données de son organisation. Les permissions sont vérifiées côté serveur.

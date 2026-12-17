@@ -1,18 +1,29 @@
-﻿# Architecture frontend
+﻿# Architecture frontend — ALP
 
-**Statut :** Draft
+## Technologie
 
-## Objectif
+Next.js / TypeScript.
 
-Architecture.
+## Modules
 
-## Détails
+1. Authentification
+2. Tableau de bord
+3. Organisations
+4. Projets et applications
+5. Audit Explorer
+6. Intégrité
+7. Politiques
+8. Rapports
+9. Administration
 
-Documentation de FRONTEND ARCHITECTURE pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+## Principes
 
----
+- L'interface est un client des API ALP.
+- Pas d'accès direct aux bases de données.
+- Authentification via JWT (Bearer token).
+- Gestion d'état avec React Query / SWR.
+- Accessibilité WCAG 2.2.
 
-*Document ALP — à valider avant implémentation.*
+## Statut
 
-
-
+Non implémenté. À développer en Phase 9+.

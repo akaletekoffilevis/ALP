@@ -1,30 +1,51 @@
-﻿# Exigences non fonctionnelles
-
-**Statut :** Draft
-
-## Objectif
-
-Performance, disponibilité, sécurité et évolutivité.
+﻿# Exigences non fonctionnelles — ALP
 
 ## Performance
 
-Documentation de NON FUNCTIONAL REQUIREMENTS pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+- Accepter des événements individuels et des lots.
+- Traiter des volumes importants de journaux.
+- Effectuer des recherches avec pagination.
+- Limiter les opérations coûteuses.
+- Utiliser des index adaptés.
+- Évoluer horizontalement pour les services sollicités.
 
 ## Disponibilité
 
-Documentation de NON FUNCTIONAL REQUIREMENTS pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+- Redémarrage des services après incident.
+- Gestion des interruptions du broker.
+- Conservation des événements en attente.
+- Reprise des traitements.
+- Sauvegardes.
+- Procédures de restauration.
 
-## Sécurité
+## Fiabilité de collecte
 
-Documentation de NON FUNCTIONAL REQUIREMENTS pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+- États documentés : détecté, mis en file, transmis, reçu, accepté, persisté, archivé, vérifié.
+- SDK avec file locale et retry.
+- Limites documentées (perte d'appareil, suppression de file).
 
 ## Évolutivité
 
-Documentation de NON FUNCTIONAL REQUIREMENTS pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+- Ajout de nouveaux SDK.
+- Ajout de nouveaux services.
+- Versionnement des API et des contrats.
+- Extension du stockage.
+- Déploiement indépendant.
 
----
+## Maintenabilité
 
-*Document ALP — à valider avant implémentation.*
+- Code documenté.
+- Tests automatisés.
+- Conventions communes.
+- Gestion des dépendances.
+- Architecture interne cohérente.
+- Documentation technique.
 
+## Sécurité
 
-
+- RBAC.
+- Isolation des tenants.
+- Chiffrement TLS.
+- Masquage des données.
+- Intégrité cryptographique.
+- Protection contre les abus.

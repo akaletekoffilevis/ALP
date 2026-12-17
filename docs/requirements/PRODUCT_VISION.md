@@ -1,26 +1,22 @@
-﻿# Vision produit
-
-**Statut :** Draft
-
-## Objectif
-
-Vision et positionnement d'ALP.
+﻿# Vision produit — ALP
 
 ## Vision
 
-Documentation de PRODUCT VISION pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+Faire d'ALP une infrastructure universelle et réutilisable de traçabilité des actions applicatives, intégrable dans des projets de différentes technologies avec un minimum de code côté développeur.
 
 ## Positionnement
 
-Documentation de PRODUCT VISION pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+ALP est une plateforme spécialisée dans les journaux d'audit. Ce n'est pas une plateforme générale d'observabilité.
 
 ## Cibles
 
-Documentation de PRODUCT VISION pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+- Petites applications : intégration simple via SDK.
+- Systèmes d'information composés de plusieurs applications et services distribués.
+- Organisations nécessitant la traçabilité et la vérification d'intégrité.
 
----
+## Différenciation
 
-*Document ALP — à valider avant implémentation.*
-
-
-
+- Spécialisé dans l'audit (pas de monitoring général).
+- SDK multi-langages.
+- Intégrité cryptographique (hash, Merkle, signatures).
+- Architecture microservices évolutive.
