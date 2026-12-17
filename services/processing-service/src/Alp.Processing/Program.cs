@@ -86,7 +86,8 @@ public class ProcessingConsumer : BackgroundService
 
                 // Process: create job
                 var tenantId = Guid.TryParse(data.TryGetProperty("tenantId", out var t) ? t.GetString() : null, out var tid) ? tid : Guid.Empty;
-                var job = new ProcessingJob { EventId = Guid.TryParse(eventId?.Replace("evt_", ""), out var eid) ? eid : Guid.NewGuid(), TenantId = tenantId, Status = "PROCESSED", ProcessedAt = DateTime.UtcNow };
+                var jobEventId = eventId is null ? Guid.NewGuid() : Alp.Processing.Domain.EventIdHelper.ToGuid(eventId);
+                var job = new ProcessingJob { EventId = jobEventId, TenantId = tenantId, Status = "PROCESSED", ProcessedAt = DateTime.UtcNow };
                 db.Jobs.Add(job);
 
                 // Redaction: mask sensitive fields in payload (simple pass-through for MVP)

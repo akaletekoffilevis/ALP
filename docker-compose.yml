@@ -201,6 +201,33 @@ services:
       timeout: 5s
       retries: 5
 
+  integrity-service:
+    build:
+      context: ./services/integrity-service
+      dockerfile: Dockerfile
+    container_name: alp-integrity-service
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__IntegrityDb: "Host=postgres;Port=5432;Database=alp_integrity;Username=alp;Password=alp"
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: "5672"
+      RabbitMQ__Username: alp
+      RabbitMQ__Password: alp
+      RabbitMQ__VirtualHost: /alp
+      Integrity__SigningKey: "dev-integrity-signing-key-change-in-prod"
+    ports:
+      - "5107:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   pgdata:
   rabbitdata:

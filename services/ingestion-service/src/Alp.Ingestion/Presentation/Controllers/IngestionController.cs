@@ -44,8 +44,7 @@ public class IngestionController : ControllerBase
         if (!evt.TryGetProperty("id", out var idProp) || idProp.GetString() is not { } eventIdStr)
             return BadRequest(new { code = "AUDIT_EVENT_INVALID", message = "Missing event id." });
 
-        if (!Guid.TryParse(eventIdStr.Replace("evt_", ""), out var eventId))
-            eventId = Guid.NewGuid(); // fallback for non-guid ids
+        var eventId = Alp.Ingestion.Domain.EventIdHelper.ToGuid(eventIdStr);
 
         // Extract application id from authenticated context (header) - for MVP use a default
         var appIdStr = Request.Headers["X-Application-Id"].FirstOrDefault() ?? "00000000-0000-0000-0000-000000000001";

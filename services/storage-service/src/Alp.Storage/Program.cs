@@ -74,7 +74,7 @@ public class StorageConsumer : BackgroundService
                 var data = root.GetProperty("data");
 
                 var eventIdStr = data.GetProperty("eventId").GetString() ?? Guid.NewGuid().ToString();
-                var eventId = Guid.TryParse(eventIdStr.Replace("evt_", ""), out var eid) ? eid : Guid.NewGuid();
+                var eventId = Alp.Storage.Domain.EventIdHelper.ToGuid(eventIdStr);
                 var tenantId = Guid.TryParse(data.TryGetProperty("tenantId", out var t) ? t.GetString() : null, out var tid) ? tid : Guid.Empty;
                 var projectId = Guid.TryParse(data.TryGetProperty("projectId", out var pid) ? pid.GetString() : null, out var prid) ? prid : Guid.Empty;
                 var appId = Guid.TryParse(data.TryGetProperty("applicationId", out var aid) ? aid.GetString() : null, out var appid) ? appid : Guid.Empty;
