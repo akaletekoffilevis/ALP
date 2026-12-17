@@ -28,10 +28,37 @@ public class OrganizationsController : ControllerBase
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> Get(Guid id)
     {
-        var org = await _db.Organizations.Include(o => o.Projects).FirstOrDefaultAsync(o => o.Id == id);
+        var org = await _db.Organizations.Include(o => o.Projects).Include(o => o.Memberships).FirstOrDefaultAsync(o => o.Id == id);
         return org is null ? NotFound() : Ok(org);
     }
+
+    [HttpPost("{id:guid}/members")]
+    public async Task<IActionResult> AddMember(Guid id, [FromBody] AddMemberRequest req)
+    {
+        var org = await _db.Organizations.FindAsync(id);
+        if (org is null) return NotFound();
+        var membership = new Membership { OrganizationId = id, UserId = req.UserId, Role = req.Role ?? "Viewer" };
+        _db.Memberships.Add(membership);
+        await _db.SaveChangesAsync();
+        return Created($"/api/v1/organizations/{id}/members/{membership.Id}", membership);
+    }
+
+    [HttpGet("{id:guid}/members")]
+    public async Task<IActionResult> ListMembers(Guid id) =>
+        Ok(await _db.Memberships.Where(m => m.OrganizationId == id).ToListAsync());
+
+    [HttpDelete("{id:guid}/members/{userId:guid}")]
+    public async Task<IActionResult> RemoveMember(Guid id, Guid userId)
+    {
+        var m = await _db.Memberships.FirstOrDefaultAsync(x => x.OrganizationId == id && x.UserId == userId);
+        if (m is null) return NotFound();
+        _db.Memberships.Remove(m);
+        await _db.SaveChangesAsync();
+        return NoContent();
+    }
 }
+
+public record AddMemberRequest(Guid UserId, string? Role);
 
 public record CreateOrgRequest(string Name, string? Slug);
 
