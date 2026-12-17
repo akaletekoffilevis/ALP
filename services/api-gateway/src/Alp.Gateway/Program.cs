@@ -1,8 +1,33 @@
 using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 using Yarp.ReverseProxy;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// JWT Authentication
+var jwtKey = builder.Configuration["Jwt:Key"] ?? "dev-secret-key-change-in-production-min-32-chars!!";
+var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "alp-identity";
+var jwtAudience = builder.Configuration["Jwt:Audience"] ?? "alp";
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ValidIssuer = jwtIssuer,
+            ValidAudience = jwtAudience,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
+        };
+    });
+
+builder.Services.AddAuthorization();
 
 // Rate limiting
 builder.Services.AddRateLimiter(options =>
@@ -15,13 +40,6 @@ builder.Services.AddRateLimiter(options =>
         opt.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
         opt.QueueLimit = 10;
     });
-    options.AddTokenBucketLimiter("token", opt =>
-    {
-        opt.TokenLimit = 100;
-        opt.ReplenishmentPeriod = TimeSpan.FromSeconds(10);
-        opt.TokensPerPeriod = 20;
-        opt.AutoReplenishment = true;
-    });
 });
 
 builder.Services.AddReverseProxy()
@@ -31,6 +49,8 @@ builder.Services.AddEndpointsApiExplorer();
 
 var app = builder.Build();
 
+app.UseAuthentication();
+app.UseAuthorization();
 app.UseRateLimiter();
 app.MapReverseProxy().RequireRateLimiting("fixed");
 app.MapGet("/health", () => Results.Ok(new { status = "healthy", service = "gateway" }));
