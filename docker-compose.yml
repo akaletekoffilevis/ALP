@@ -149,6 +149,32 @@ services:
       timeout: 5s
       retries: 5
 
+  storage-service:
+    build:
+      context: ./services/storage-service
+      dockerfile: Dockerfile
+    container_name: alp-storage-service
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__StorageDb: "Host=postgres;Port=5432;Database=alp_audit;Username=alp;Password=alp"
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: "5672"
+      RabbitMQ__Username: alp
+      RabbitMQ__Password: alp
+      RabbitMQ__VirtualHost: /alp
+    ports:
+      - "5106:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   pgdata:
   rabbitdata:
