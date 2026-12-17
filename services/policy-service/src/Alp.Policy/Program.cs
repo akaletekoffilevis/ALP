@@ -2,6 +2,7 @@ using Alp.Policy.Domain.Entities;
 using Alp.Policy.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 
