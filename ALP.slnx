@@ -24,6 +24,9 @@
   <Folder Name="/services/integrity-service/src/">
     <Project Path="services/integrity-service/src/Alp.Integrity/Alp.Integrity.csproj" />
   </Folder>
+  <Folder Name="/services/integrity-service/tests/">
+    <Project Path="services/integrity-service/tests/Alp.Integrity.Tests/Alp.Integrity.Tests.csproj" />
+  </Folder>
   <Folder Name="/services/policy-service/" />
   <Folder Name="/services/policy-service/src/">
     <Project Path="services/policy-service/src/Alp.Policy/Alp.Policy.csproj" />
