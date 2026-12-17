@@ -56,7 +56,43 @@ public class AuthController : ControllerBase
             return Unauthorized(new { message = "Invalid credentials." });
 
         var token = GenerateToken(user);
-        return Ok(new { accessToken = token, userId = user.Id, email = user.Email });
+
+        // Create refresh token
+        var refreshToken = new RefreshToken
+        {
+            UserId = user.Id,
+            TokenHash = BCrypt.Net.BCrypt.HashPassword(Guid.NewGuid().ToString()),
+            ExpiresAt = DateTime.UtcNow.AddDays(7)
+        };
+        _db.RefreshTokens.Add(refreshToken);
+        await _db.SaveChangesAsync();
+
+        return Ok(new { accessToken = token, refreshToken = refreshToken.TokenHash, userId = user.Id, email = user.Email });
+    }
+
+    [HttpPost("refresh")]
+    public async Task<IActionResult> Refresh([FromBody] RefreshRequest req)
+    {
+        var stored = await _db.RefreshTokens.Include(r => r.User).ThenInclude(u => u.UserRoles).ThenInclude(ur => ur.Role)
+            .FirstOrDefaultAsync(r => r.TokenHash == req.RefreshToken && r.RevokedAt == null && r.ExpiresAt > DateTime.UtcNow);
+
+        if (stored is null)
+            return Unauthorized(new { message = "Invalid or expired refresh token." });
+
+        var token = GenerateToken(stored.User);
+        return Ok(new { accessToken = token, userId = stored.User.Id, email = stored.User.Email });
+    }
+
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout([FromBody] LogoutRequest req)
+    {
+        var stored = await _db.RefreshTokens.FirstOrDefaultAsync(r => r.TokenHash == req.RefreshToken && r.RevokedAt == null);
+        if (stored is not null)
+        {
+            stored.RevokedAt = DateTime.UtcNow;
+            await _db.SaveChangesAsync();
+        }
+        return NoContent();
     }
 
     private string GenerateToken(User user)
@@ -91,3 +127,5 @@ public class AuthController : ControllerBase
 
 public record RegisterRequest(string Email, string Password, string? DisplayName);
 public record LoginRequest(string Email, string Password);
+public record RefreshRequest(string RefreshToken);
+public record LogoutRequest(string RefreshToken);
