@@ -58,6 +58,25 @@ services:
       timeout: 5s
       retries: 5
 
+  tenant-service:
+    build:
+      context: ./services/tenant-service
+      dockerfile: Dockerfile
+    container_name: alp-tenant-service
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__TenantDb: "Host=postgres;Port=5432;Database=alp_tenant;Username=alp;Password=alp"
+    ports:
+      - "5102:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   pgdata:
   rabbitdata:
