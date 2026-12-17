@@ -1,52 +1,55 @@
-﻿# Identity Service
-
-**Statut :** Draft
-
-## Objectif
-
-Identités, authentification et autorisations.
+﻿# Identity Service — ALP
 
 ## Responsabilité
 
-_À compléter._
+Gérer les identités, les authentifications et les autorisations des utilisateurs et des services ALP.
 
 ## Périmètre métier
 
-_À compléter._
+- Inscription et authentification des utilisateurs.
+- Émission et validation de jetons JWT.
+- Gestion des rôles (RBAC) et permissions.
+- Gestion des identités de service (applications clientes).
+- Création et révocation de clés API.
+- Seed des rôles par défaut au démarrage.
 
 ## Dépendances
 
-_À compléter._
+- PostgreSQL (`alp_identity_db`)
 
 ## API
 
-_À compléter._
+| Méthode | Endpoint | Description |
+|---|---|---|
+| POST | `/api/v1/auth/register` | Créer un compte |
+| POST | `/api/v1/auth/login` | Authentifier |
+| GET | `/health` | Santé du service |
 
 ## Base de données
 
-_À compléter._
+Tables : `users`, `roles`, `permissions`, `user_roles`, `role_permissions`, `refresh_tokens`.
 
-## Événements RabbitMQ
-
-_À compléter._
+Rôles par défaut : Platform Super Admin, Organization Owner, Organization Admin, Security Auditor, Project Admin, Developer, Viewer.
 
 ## Sécurité
 
-_À compléter._
+- Mots de passe hachés (BCrypt).
+- Jetons JWT signés (HMAC-SHA256), durée 2h.
+- Isolation des données par utilisateur.
 
 ## Résilience
 
-_À compléter._
+- Auto-migration au démarrage.
+- Seed des rôles si la table est vide.
 
 ## Tests
 
-_À compléter._
+- 4 tests unitaires (register, password, duplicate detection).
 
 ## Déploiement
 
-_À compléter._
+Port : 5101 (dev). Dockerfile multi-stage. Healthcheck `/health`.
 
----
+## Statut
 
-*Document ALP — à valider avant implémentation.*
-
+Implémenté et testé. Container healthy. Tests passants.
