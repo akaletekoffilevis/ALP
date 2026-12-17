@@ -51,6 +51,25 @@ public class PoliciesController : ControllerBase
         };
         _db.Policies.Add(policy);
         await _db.SaveChangesAsync();
+
+        // Create initial version
+        _db.Versions.Add(new PolicyVersion
+        {
+            PolicyId = policy.Id,
+            Version = policy.Version,
+            ConfigurationJson = JsonSerializer.Serialize(new
+            {
+                policy.CaptureAuthentication,
+                policy.CaptureEntityChanges,
+                policy.CaptureBusinessActions,
+                policy.CaptureExceptions,
+                policy.MaskSensitiveFields,
+                policy.RetentionDays,
+                RedactedFields = policy.RedactedFields.Split(',', StringSplitOptions.RemoveEmptyEntries)
+            })
+        });
+        await _db.SaveChangesAsync();
+
         return Created($"/api/v1/policies/{policy.Id}", policy);
     }
 
@@ -79,8 +98,27 @@ public class PoliciesController : ControllerBase
         p.MaskSensitiveFields = req.MaskSensitiveFields ?? p.MaskSensitiveFields;
         p.RetentionDays = req.RetentionDays ?? p.RetentionDays;
         p.Status = req.Status ?? p.Status;
+        p.Version++;
         p.UpdatedAt = DateTime.UtcNow;
         await _db.SaveChangesAsync();
+
+        _db.Versions.Add(new PolicyVersion
+        {
+            PolicyId = p.Id,
+            Version = p.Version,
+            ConfigurationJson = JsonSerializer.Serialize(new
+            {
+                p.CaptureAuthentication,
+                p.CaptureEntityChanges,
+                p.CaptureBusinessActions,
+                p.CaptureExceptions,
+                p.MaskSensitiveFields,
+                p.RetentionDays,
+                RedactedFields = p.RedactedFields.Split(',', StringSplitOptions.RemoveEmptyEntries)
+            })
+        });
+        await _db.SaveChangesAsync();
+
         return Ok(p);
     }
 
@@ -93,6 +131,20 @@ public class PoliciesController : ControllerBase
         p.UpdatedAt = DateTime.UtcNow;
         await _db.SaveChangesAsync();
         return Ok(p);
+    }
+
+    [HttpGet("{id:guid}/versions")]
+    public async Task<IActionResult> Versions(Guid id)
+    {
+        var versions = await _db.Versions.Where(v => v.PolicyId == id).OrderByDescending(v => v.Version).ToListAsync();
+        return Ok(versions);
+    }
+
+    [HttpGet("by-project/{projectId:guid}")]
+    public async Task<IActionResult> ByProject(Guid projectId)
+    {
+        var policy = await _db.Policies.FirstOrDefaultAsync(p => p.ProjectId == projectId && p.Status == "ACTIVE");
+        return policy is null ? NotFound() : Ok(policy);
     }
 }
 

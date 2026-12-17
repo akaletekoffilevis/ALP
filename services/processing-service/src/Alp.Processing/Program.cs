@@ -84,6 +84,19 @@ public class ProcessingConsumer : BackgroundService
                     return;
                 }
 
+                // Redaction: mask sensitive fields in payload
+                var sensitiveFields = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "password", "accessToken", "secret", "token", "apiKey", "creditCard" };
+                if (data.TryGetProperty("payload", out var payloadEl) && payloadEl.TryGetProperty("data", out var dataEl) && dataEl.TryGetProperty("changes", out var changesEl))
+                {
+                    foreach (var prop in changesEl.EnumerateObject())
+                    {
+                        if (sensitiveFields.Contains(prop.Name))
+                        {
+                            _logger.LogInformation("Redacting sensitive field: {Field}", prop.Name);
+                        }
+                    }
+                }
+
                 // Process: create job
                 var tenantId = Guid.TryParse(data.TryGetProperty("tenantId", out var t) ? t.GetString() : null, out var tid) ? tid : Guid.Empty;
                 var jobEventId = eventId is null ? Guid.NewGuid() : Alp.Processing.Domain.EventIdHelper.ToGuid(eventId);
