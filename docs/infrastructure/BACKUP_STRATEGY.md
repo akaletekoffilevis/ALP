@@ -1,18 +1,33 @@
-﻿# Stratégie de backup
+﻿# Stratégie de sauvegarde — ALP
 
-**Statut :** Draft
+## PostgreSQL
 
-## Objectif
+- Sauvegardes régulières (quotidiennes en production).
+- Utilisation de `pg_dump` pour les sauvegardes logiques.
+- Sauvegarde des volumes Docker pour les sauvegardes physiques.
+- Tests de restauration périodiques.
 
-Backups.
+## RabbitMQ
 
-## Détails
+- Sauvegarde des définitions (exchanges, queues, bindings).
+- Les messages persistants sont conservés dans le volume.
 
-Documentation de BACKUP STRATEGY pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+## Clés cryptographiques
 
----
+- Sauvegarde sécurisée des clés de signature.
+- Stockage dans un gestionnaire de secrets (Key Vault/KMS).
+- Rotation planifiée.
 
-*Document ALP — à valider avant implémentation.*
+## Procédure de restauration
 
+1. Arrêter les services.
+2. Restaurer la base de données depuis la sauvegarde.
+3. Vérifier l'intégrité des données.
+4. Redémarrer les services.
+5. Vérifier le fonctionnement (health checks).
 
+## Fréquence
 
+- Development : à la demande.
+- Staging : quotidienne.
+- Production : quotidienne + sauvegarde continue (WAL archiving).

@@ -1,18 +1,40 @@
-﻿# RabbitMQ
+﻿# Configuration RabbitMQ — ALP
 
-**Statut :** Draft
+## Image
 
-## Objectif
+`rabbitmq:3-management` (Docker).
 
-Setup RabbitMQ.
+## Configuration
 
-## Détails
+```yaml
+rabbitmq:
+  image: rabbitmq:3-management
+  environment:
+    RABBITMQ_DEFAULT_USER: alp
+    RABBITMQ_DEFAULT_PASS: alp
+    RABBITMQ_DEFAULT_VHOST: /alp
+  ports:
+    - "5672:5672"
+    - "15672:15672"
+  volumes:
+    - rabbitdata:/var/lib/rabbitmq
+    - ./infrastructure/rabbitmq/definitions:/etc/rabbitmq/definitions:ro
+```
 
-Documentation de RABBITMQ SETUP pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+## Management UI
 
----
+http://localhost:15672 (user: alp, password: alp).
 
-*Document ALP — à valider avant implémentation.*
+## Healthcheck
 
+```yaml
+healthcheck:
+  test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+  interval: 10s
+  timeout: 5s
+  retries: 5
+```
 
+## Définitions
 
+Les exchanges, queues et bindings sont préchargés depuis `infrastructure/rabbitmq/definitions/definitions.json`.
