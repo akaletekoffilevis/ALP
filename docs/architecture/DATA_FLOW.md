@@ -1,18 +1,25 @@
-﻿# Flux de données
+﻿# Data Flow — ALP
 
-**Statut :** Draft
+## Flux d'un événement d'audit
 
-## Objectif
+1. **Application cliente** effectue une action métier.
+2. **SDK ALP** capture ou reçoit l'action.
+3. **Construction** de l'événement normalisé (format CloudEvents + données ALP).
+4. **Transmission HTTPS** vers ALP.
+5. **API Gateway** reçoit et route la requête.
+6. **Ingestion Service** authentifie, valide, publie dans RabbitMQ (Outbox).
+7. **Accusé de réception** 202 Accepted (ne signifie pas persisté).
+8. **Processing Service** consomme, normalise, masque, déduplique.
+9. **Storage Service** persiste dans PostgreSQL (transaction + Outbox).
+10. **Publication** `audit.event.persisted`.
+11. **Query Service** construit la projection de recherche.
+12. **Integrity Service** calcule l'empreinte et le checkpoint.
+13. **Consultation** dans le Dashboard.
 
-Flux de données dans le système.
+## États d'un événement
 
-## Flux
+DETECTED → QUEUED → TRANSMITTED → RECEIVED → ACCEPTED → PROCESSED → PERSISTED → VERIFIED → ARCHIVED
 
-Documentation de DATA FLOW pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+## Cohérence éventuelle
 
----
-
-*Document ALP — à valider avant implémentation.*
-
-
-
+Le Query Service reçoit les événements de manière asynchrone. Il existe un délai possible entre la persistance dans Storage et l'apparition dans les résultats de recherche. L'interface doit signaler cet état.
