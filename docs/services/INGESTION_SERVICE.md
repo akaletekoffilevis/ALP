@@ -1,52 +1,62 @@
-﻿# Ingestion Service
-
-**Statut :** Draft
-
-## Objectif
-
-Réception des événements d'audit.
+﻿# Ingestion Service — ALP
 
 ## Responsabilité
 
-_À compléter._
+Recevoir les événements d'audit envoyés par les SDK et connecteurs, valider le schéma, authentifier la source, et publier les événements valides dans RabbitMQ via le pattern Outbox.
 
 ## Périmètre métier
 
-_À compléter._
+- Réception individuelle et par lots.
+- Authentification de l'application source (headers X-Tenant-Id, X-Application-Id).
+- Validation du contrat (champs requis : id, type, time).
+- Détection des doublons (idempotence par ApplicationId + EventId).
+- Enregistrement du statut de réception (RECEIVED → ACCEPTED → REJECTED).
+- Publication durable via Outbox pattern.
 
 ## Dépendances
 
-_À compléter._
+- PostgreSQL (`alp_ingestion_db`)
+- RabbitMQ (exchange `alp.audit`, routing key `audit.event.accepted`)
 
 ## API
 
-_À compléter._
+| Méthode | Endpoint | Description |
+|---|---|---|
+| POST | `/api/v1/audit/events` | Envoyer un événement |
+| POST | `/api/v1/audit/events/batch` | Envoyer un lot |
+| GET | `/api/v1/audit/receipts/{id}` | Consulter un reçu |
 
 ## Base de données
 
-_À compléter._
+Tables : `ingestion_batches`, `ingestion_records`, `idempotency_keys`, `rejected_events`, `outbox_messages`.
 
 ## Événements RabbitMQ
 
-_À compléter._
+- **Publie** : `audit.event.accepted` (via Outbox)
+- **Consomme** : aucun
 
 ## Sécurité
 
-_À compléter._
+- Validation stricte du schéma.
+- Idempotence par clé unique (ApplicationId, EventId).
+- Rate limiting (à implémenter).
+- Rejet explicite des événements invalides (400, 422).
 
 ## Résilience
 
-_À compléter._
+- Transactional Outbox : l'événement et le message outbox sont persistés dans la même transaction.
+- OutboxPublisher background service publie les messages PENDING toutes les 2 secondes.
+- Retry et Dead Letter Queue pour les échecs de publication.
 
 ## Tests
 
-_À compléter._
+- Tests unitaires : validation du schéma, idempotence.
+- Tests d'intégration : PostgreSQL + RabbitMQ.
 
 ## Déploiement
 
-_À compléter._
+Port : 5103 (dev). Dockerfile multi-stage. Healthcheck `/health`.
 
----
+## Statut
 
-*Document ALP — à valider avant implémentation.*
-
+Implémenté et testé. Container healthy.
