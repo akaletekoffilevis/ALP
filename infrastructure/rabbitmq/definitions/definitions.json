@@ -1,0 +1,31 @@
+{
+  "rabbit_version": "3.13.0",
+  "users": [
+    { "name": "alp", "password": "alp", "tags": "administrator" }
+  ],
+  "vhosts": [
+    { "name": "/alp" }
+  ],
+  "permissions": [
+    { "user": "alp", "vhost": "/alp", "configure": ".*", "write": ".*", "read": ".*" }
+  ],
+  "exchanges": [
+    { "name": "alp.audit", "vhost": "/alp", "type": "topic", "durable": true, "auto_delete": false, "internal": false, "arguments": {} },
+    { "name": "alp.identity", "vhost": "/alp", "type": "topic", "durable": true, "auto_delete": false, "internal": false, "arguments": {} },
+    { "name": "alp.tenant", "vhost": "/alp", "type": "topic", "durable": true, "auto_delete": false, "internal": false, "arguments": {} },
+    { "name": "alp.project", "vhost": "/alp", "type": "topic", "durable": true, "auto_delete": false, "internal": false, "arguments": {} },
+    { "name": "alp.reporting", "vhost": "/alp", "type": "topic", "durable": true, "auto_delete": false, "internal": false, "arguments": {} },
+    { "name": "alp.deadletter", "vhost": "/alp", "type": "topic", "durable": true, "auto_delete": false, "internal": false, "arguments": {} }
+  ],
+  "queues": [
+    { "name": "alp.audit.processing.q", "vhost": "/alp", "durable": true, "auto_delete": false, "arguments": { "x-dead-letter-exchange": "alp.deadletter", "x-dead-letter-routing-key": "audit.event.failed" } },
+    { "name": "alp.audit.query-projection.q", "vhost": "/alp", "durable": true, "auto_delete": false, "arguments": {} },
+    { "name": "alp.audit.integrity.q", "vhost": "/alp", "durable": true, "auto_delete": false, "arguments": {} },
+    { "name": "alp.audit.reporting.q", "vhost": "/alp", "durable": true, "auto_delete": false, "arguments": {} }
+  ],
+  "bindings": [
+    { "source": "alp.audit", "vhost": "/alp", "destination": "alp.audit.processing.q", "destination_type": "queue", "routing_key": "audit.event.accepted", "arguments": {} },
+    { "source": "alp.audit", "vhost": "/alp", "destination": "alp.audit.query-projection.q", "destination_type": "queue", "routing_key": "audit.event.persisted", "arguments": {} },
+    { "source": "alp.audit", "vhost": "/alp", "destination": "alp.audit.integrity.q", "destination_type": "queue", "routing_key": "audit.event.persisted", "arguments": {} }
+  ]
+}

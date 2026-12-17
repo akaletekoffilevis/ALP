@@ -42,6 +42,7 @@ var app = builder.Build();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapGet("/health", () => Results.Ok(new { status = "healthy", service = "identity" }));
 
 // Auto-migrate on startup (dev only)
 using (var scope = app.Services.CreateScope())

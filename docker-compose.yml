@@ -3,6 +3,7 @@ version: "3.9"
 services:
   postgres:
     image: postgres:16
+    container_name: alp-postgres
     environment:
       POSTGRES_USER: alp
       POSTGRES_PASSWORD: alp
@@ -11,16 +12,54 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U alp -d alp"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   rabbitmq:
     image: rabbitmq:3-management
-    ports:
-      - "5672:5672"
-      - "15672:15672"
+    container_name: alp-rabbitmq
     environment:
       RABBITMQ_DEFAULT_USER: alp
       RABBITMQ_DEFAULT_PASS: alp
       RABBITMQ_DEFAULT_VHOST: /alp
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitdata:/var/lib/rabbitmq
+      - ./infrastructure/rabbitmq/definitions:/etc/rabbitmq/definitions:ro
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  identity-service:
+    build:
+      context: ./services/identity-service
+      dockerfile: Dockerfile
+    container_name: alp-identity-service
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__IdentityDb: "Host=postgres;Port=5432;Database=alp_identity;Username=alp;Password=alp"
+      Jwt__Key: "dev-secret-key-change-in-production-min-32-chars!!"
+      Jwt__Issuer: "alp-identity"
+      Jwt__Audience: "alp"
+    ports:
+      - "5101:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 volumes:
   pgdata:
+  rabbitdata:
