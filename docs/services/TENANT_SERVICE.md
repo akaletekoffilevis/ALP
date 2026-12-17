@@ -1,52 +1,45 @@
-﻿# Tenant Service
-
-**Statut :** Draft
-
-## Objectif
-
-Organisations et adhésions.
+﻿# Tenant Service — ALP
 
 ## Responsabilité
 
-_À compléter._
+Gérer les organisations clientes, leurs membres, projets, applications et environnements.
 
 ## Périmètre métier
 
-_À compléter._
+- Création et gestion d'organisations.
+- Gestion des membres et rôles par organisation.
+- Création de projets et applications.
+- Gestion des environnements (dev, staging, prod).
+- Isolation des données par organisation.
 
 ## Dépendances
 
-_À compléter._
+- PostgreSQL (`alp_tenant_db`)
 
 ## API
 
-_À compléter._
+| Méthode | Endpoint | Description |
+|---|---|---|
+| POST | `/api/v1/organizations` | Créer une organisation |
+| GET | `/api/v1/organizations` | Lister les organisations |
+| GET | `/api/v1/organizations/{id}` | Consulter une organisation |
+| POST | `/api/v1/projects` | Créer un projet |
+| GET | `/api/v1/projects` | Lister les projets |
+| GET | `/api/v1/projects/{id}` | Consulter un projet |
 
 ## Base de données
 
-_À compléter._
-
-## Événements RabbitMQ
-
-_À compléter._
+Tables : `organizations`, `memberships`, `projects`, `applications`, `environments`.
 
 ## Sécurité
 
-_À compléter._
-
-## Résilience
-
-_À compléter._
-
-## Tests
-
-_À compléter._
+- Isolation par organisation.
+- Contrôle d'accès par projet.
 
 ## Déploiement
 
-_À compléter._
+Port : 5102 (dev). Dockerfile multi-stage. Healthcheck `/health`.
 
----
+## Statut
 
-*Document ALP — à valider avant implémentation.*
-
+Implémenté et testé. Container healthy.
