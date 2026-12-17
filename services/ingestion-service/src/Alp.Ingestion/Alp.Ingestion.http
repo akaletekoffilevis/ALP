@@ -1,0 +1,6 @@
+@Alp.Ingestion_HostAddress = http://localhost:5055
+
+GET {{Alp.Ingestion_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

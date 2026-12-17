@@ -1,0 +1,33 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.dll
+*.pdb
+
+# Node
+node_modules/
+.next/
+dist/
+*.log
+
+# Secrets
+.env
+*.pfx
+*.key
+secrets/
+
+# Docker
+docker-compose.override.yml
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini

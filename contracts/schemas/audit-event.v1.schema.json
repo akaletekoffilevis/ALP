@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alp.example.com/schemas/audit-event/1.0.0",
+  "title": "ALP Audit Event",
+  "description": "Contrat universel des événements d'audit ALP (enveloppe CloudEvents + données métier).",
+  "type": "object",
+  "required": ["specversion", "id", "source", "type", "time", "data"],
+  "properties": {
+    "specversion": { "type": "string", "const": "1.0" },
+    "id": { "type": "string", "minLength": 1, "description": "Identifiant unique de l'événement." },
+    "source": { "type": "string", "minLength": 1, "description": "Application émettrice." },
+    "type": { "type": "string", "pattern": "^alp\\.audit\\.", "description": "Type d'événement ALP." },
+    "subject": { "type": "string" },
+    "time": { "type": "string", "format": "date-time", "description": "Date réelle de l'action (UTC ISO-8601)." },
+    "datacontenttype": { "type": "string", "default": "application/json" },
+    "dataschema": { "type": "string", "format": "uri" },
+    "data": {
+      "type": "object",
+      "required": ["schemaVersion", "actor", "action", "outcome"],
+      "properties": {
+        "schemaVersion": { "type": "string" },
+        "tenant": { "type": "object", "properties": { "id": { "type": "string" } }, "required": ["id"] },
+        "project": { "type": "object", "properties": { "id": { "type": "string" } }, "required": ["id"] },
+        "environment": { "type": "string", "enum": ["development", "testing", "staging", "production"] },
+        "source": { "type": "object", "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "version": { "type": "string" } } },
+        "actor": {
+          "type": "object",
+          "required": ["id", "type"],
+          "properties": {
+            "id": { "type": "string" },
+            "type": { "type": "string", "enum": ["HUMAN", "SERVICE", "SYSTEM", "API_CLIENT", "UNKNOWN"] },
+            "displayName": { "type": "string" }
+          }
+        },
+        "action": {
+          "type": "object",
+          "required": ["name", "category"],
+          "properties": {
+            "name": { "type": "string" },
+            "category": { "type": "string", "enum": ["AUTHENTICATION", "AUTHORIZATION", "DATA_CHANGE", "BUSINESS_ACTION", "ADMINISTRATIVE_ACTION", "SECURITY_ACTION", "SYSTEM_ACTION"] }
+          }
+        },
+        "resource": { "type": "object", "properties": { "type": { "type": "string" }, "id": { "type": "string" } } },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["field", "operation"],
+            "properties": {
+              "field": { "type": "string" },
+              "operation": { "type": "string", "enum": ["ADD", "REPLACE", "REMOVE"] },
+              "oldValue": {},
+              "newValue": {}
+            }
+          }
+        },
+        "outcome": { "type": "string", "enum": ["SUCCESS", "FAILURE", "DENIED", "PARTIAL", "UNKNOWN"] },
+        "severity": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+        "context": { "type": "object" },
+        "correlationId": { "type": "string" },
+        "causationId": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,6 @@
+@Alp.Policy_HostAddress = http://localhost:5145
+
+GET {{Alp.Policy_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

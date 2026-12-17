@@ -1,0 +1,47 @@
+<Solution>
+  <Folder Name="/services/" />
+  <Folder Name="/services/api-gateway/" />
+  <Folder Name="/services/api-gateway/src/">
+    <Project Path="services/api-gateway/src/Alp.Gateway/Alp.Gateway.csproj" />
+  </Folder>
+  <Folder Name="/services/identity-service/" />
+  <Folder Name="/services/identity-service/src/">
+    <Project Path="services/identity-service/src/Alp.Identity/Alp.Identity.csproj" />
+  </Folder>
+  <Folder Name="/services/ingestion-service/" />
+  <Folder Name="/services/ingestion-service/src/">
+    <Project Path="services/ingestion-service/src/Alp.Ingestion/Alp.Ingestion.csproj" />
+  </Folder>
+  <Folder Name="/services/integrity-service/" />
+  <Folder Name="/services/integrity-service/src/">
+    <Project Path="services/integrity-service/src/Alp.Integrity/Alp.Integrity.csproj" />
+  </Folder>
+  <Folder Name="/services/policy-service/" />
+  <Folder Name="/services/policy-service/src/">
+    <Project Path="services/policy-service/src/Alp.Policy/Alp.Policy.csproj" />
+  </Folder>
+  <Folder Name="/services/processing-service/" />
+  <Folder Name="/services/processing-service/src/">
+    <Project Path="services/processing-service/src/Alp.Processing/Alp.Processing.csproj" />
+  </Folder>
+  <Folder Name="/services/project-service/" />
+  <Folder Name="/services/project-service/src/">
+    <Project Path="services/project-service/src/Alp.Project/Alp.Project.csproj" />
+  </Folder>
+  <Folder Name="/services/query-service/" />
+  <Folder Name="/services/query-service/src/">
+    <Project Path="services/query-service/src/Alp.Query/Alp.Query.csproj" />
+  </Folder>
+  <Folder Name="/services/reporting-service/" />
+  <Folder Name="/services/reporting-service/src/">
+    <Project Path="services/reporting-service/src/Alp.Reporting/Alp.Reporting.csproj" />
+  </Folder>
+  <Folder Name="/services/storage-service/" />
+  <Folder Name="/services/storage-service/src/">
+    <Project Path="services/storage-service/src/Alp.Storage/Alp.Storage.csproj" />
+  </Folder>
+  <Folder Name="/services/tenant-service/" />
+  <Folder Name="/services/tenant-service/src/">
+    <Project Path="services/tenant-service/src/Alp.Tenant/Alp.Tenant.csproj" />
+  </Folder>
+</Solution>

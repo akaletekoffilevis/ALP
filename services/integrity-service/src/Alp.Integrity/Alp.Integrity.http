@@ -1,0 +1,6 @@
+@Alp.Integrity_HostAddress = http://localhost:5200
+
+GET {{Alp.Integrity_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

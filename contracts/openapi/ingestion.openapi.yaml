@@ -1,0 +1,85 @@
+openapi: 3.1.0
+info:
+  title: ALP Ingestion API
+  version: 1.0.0
+  description: API de réception des événements d'audit.
+servers:
+  - url: https://alp.example.com/api/v1
+paths:
+  /audit/events:
+    post:
+      summary: Envoyer un événement d'audit
+      operationId: sendAuditEvent
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          schema: { type: string }
+        - in: header
+          name: X-Correlation-ID
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/audit-event.v1.schema.json'
+      responses:
+        '202':
+          description: Événement accepté
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  receiptId: { type: string }
+                  eventId: { type: string }
+                  status: { type: string, enum: [ACCEPTED] }
+                  receivedAt: { type: string, format: date-time }
+        '400': { description: Contrat invalide }
+        '401': { description: Authentification invalide }
+        '403': { description: Application non autorisée }
+        '409': { description: Conflit d'idempotence }
+        '413': { description: Lot trop volumineux }
+        '422': { description: Données non conformes }
+        '429': { description: Limite dépassée }
+        '503': { description: Service ou broker indisponible }
+  /audit/events/batch:
+    post:
+      summary: Envoyer un lot d'événements
+      operationId: sendAuditEventBatch
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [events]
+              properties:
+                events:
+                  type: array
+                  items:
+                    $ref: '../schemas/audit-event.v1.schema.json'
+      responses:
+        '202':
+          description: Lot accepté
+  /audit/receipts/{receiptId}:
+    get:
+      summary: Consulter un reçu
+      operationId: getReceipt
+      parameters:
+        - in: path
+          name: receiptId
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Reçu
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

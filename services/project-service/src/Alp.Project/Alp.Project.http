@@ -1,0 +1,6 @@
+@Alp.Project_HostAddress = http://localhost:5071
+
+GET {{Alp.Project_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

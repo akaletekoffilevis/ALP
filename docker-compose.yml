@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: alp
+      POSTGRES_PASSWORD: alp
+      POSTGRES_DB: alp
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: alp
+      RABBITMQ_DEFAULT_PASS: alp
+      RABBITMQ_DEFAULT_VHOST: /alp
+
+volumes:
+  pgdata:
