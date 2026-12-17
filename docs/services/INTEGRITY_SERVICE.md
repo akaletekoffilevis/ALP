@@ -1,52 +1,42 @@
-﻿# Integrity Service
-
-**Statut :** Draft
-
-## Objectif
-
-Vérification cryptographique.
+﻿# Integrity Service — ALP
 
 ## Responsabilité
 
-_À compléter._
+Produire et vérifier les preuves cryptographiques associées aux événements d'audit.
 
 ## Périmètre métier
 
-_À compléter._
+- Calcul d'empreintes SHA-256 sur représentation canonique.
+- Construction de chaînes de hachage (previousHash).
+- Création de checkpoints (Merkle root + signature HMAC).
+- Vérification à la demande.
 
 ## Dépendances
 
-_À compléter._
+- PostgreSQL (`alp_integrity_db`)
+- RabbitMQ (consomme `audit.event.persisted`)
 
 ## API
 
-_À compléter._
+| Méthode | Endpoint | Description |
+|---|---|---|
+| GET | `/api/v1/integrity/events/{id}` | Consulter l'intégrité d'un événement |
+| POST | `/api/v1/integrity/verify` | Demander une vérification |
+| GET | `/api/v1/integrity/checkpoints` | Lister les checkpoints |
 
 ## Base de données
 
-_À compléter._
-
-## Événements RabbitMQ
-
-_À compléter._
+Tables : `integrity_records`, `integrity_checkpoints`, `verification_jobs`.
 
 ## Sécurité
 
-_À compléter._
-
-## Résilience
-
-_À compléter._
-
-## Tests
-
-_À compléter._
+- Clé de signature configurable (`Integrity:SigningKey`).
+- Checkpoints protégés par HMAC-SHA256.
 
 ## Déploiement
 
-_À compléter._
+Port : 5107 (dev). Dockerfile multi-stage. Healthcheck `/health`.
 
----
+## Statut
 
-*Document ALP — à valider avant implémentation.*
-
+Implémenté et testé. Container healthy.
