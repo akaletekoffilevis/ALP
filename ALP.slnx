@@ -40,6 +40,9 @@
   <Folder Name="/services/query-service/src/">
     <Project Path="services/query-service/src/Alp.Query/Alp.Query.csproj" />
   </Folder>
+  <Folder Name="/services/query-service/tests/">
+    <Project Path="services/query-service/tests/Alp.Query.Tests/Alp.Query.Tests.csproj" />
+  </Folder>
   <Folder Name="/services/reporting-service/" />
   <Folder Name="/services/reporting-service/src/">
     <Project Path="services/reporting-service/src/Alp.Reporting/Alp.Reporting.csproj" />
