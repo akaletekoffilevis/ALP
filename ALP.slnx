@@ -48,6 +48,9 @@
   <Folder Name="/services/storage-service/src/">
     <Project Path="services/storage-service/src/Alp.Storage/Alp.Storage.csproj" />
   </Folder>
+  <Folder Name="/services/storage-service/tests/">
+    <Project Path="services/storage-service/tests/Alp.Storage.Tests/Alp.Storage.Tests.csproj" />
+  </Folder>
   <Folder Name="/services/tenant-service/" />
   <Folder Name="/services/tenant-service/src/">
     <Project Path="services/tenant-service/src/Alp.Tenant/Alp.Tenant.csproj" />
