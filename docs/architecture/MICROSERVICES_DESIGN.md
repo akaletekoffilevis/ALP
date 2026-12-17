@@ -1,22 +1,41 @@
-﻿# Conception des microservices
+﻿# Microservices Design — ALP
 
-**Statut :** Draft
+## Vue d'ensemble
 
-## Objectif
-
-Conception détaillée des microservices.
+ALP est composé de 11 microservices indépendants, chacun avec sa responsabilité métier, son code, ses données et son cycle de déploiement.
 
 ## Services
 
-Documentation de MICROSERVICES DESIGN pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+| Service | Responsabilité |
+|---|---|
+| API Gateway | Point d'entrée central, routage, auth, rate limiting |
+| Identity | Identités, authentification, autorisations (RBAC) |
+| Tenant | Organisations et adhésions |
+| Project | Projets, applications, environnements |
+| Ingestion | Réception des événements d'audit |
+| Processing | Normalisation, masquage, déduplication |
+| Storage | Persistance durable des événements |
+| Query | Recherche et consultation (projections) |
+| Integrity | Preuves et vérification cryptographique |
+| Policy | Politiques de collecte et conservation |
+| Reporting | Rapports et exports |
 
-## Responsabilités
+## Architecture interne
 
-Documentation de MICROSERVICES DESIGN pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+Chaque service suit Clean Architecture : Domain / Application / Infrastructure / Presentation.
 
----
+## Database per Service
 
-*Document ALP — à valider avant implémentation.*
+Chaque service possède sa base PostgreSQL indépendante. Aucun accès SQL direct entre services.
 
+## Communication
 
+- REST pour les opérations synchrones.
+- RabbitMQ pour les événements asynchrones.
+- gRPC optionnel si justifié.
 
+## Déploiement
+
+- Docker Compose pour le développement.
+- Conteneurs indépendants en production.
+- Kubernetes si justifié par la charge.
