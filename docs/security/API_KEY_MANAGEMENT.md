@@ -1,18 +1,26 @@
-﻿# Gestion des clés API
+﻿# Gestion des clés API — ALP
 
-**Statut :** Draft
+## Principe
 
-## Objectif
+Les clés d'intégration sont dédiées aux applications clientes. Elles sont stockées sous forme de hash.
 
-Clés API.
+## Cycle de vie
 
-## Détails
+1. Création : la clé est générée et affichée une seule fois.
+2. Utilisation : la clé est envoyée dans le header `Authorization: Bearer <key>`.
+3. Rotation : création d'une nouvelle clé, révocation de l'ancienne.
+4. Révocation : la clé est marquée comme révoquée, les requêtes sont rejetées.
 
-Documentation de API KEY MANAGEMENT pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+## Stockage
 
----
+- La clé en clair n'est jamais stockée.
+- Seul le hash (BCrypt) est conservé dans la base.
+- La valeur secrète n'est présentée qu'au moment de la création.
 
-*Document ALP — à valider avant implémentation.*
+## Sécurité
 
-
-
+- Jamais dans le code source.
+- Jamais dans les logs.
+- Rotation régulière.
+- Révocation immédiate en cas de compromission.
+- Limitation des permissions par clé.

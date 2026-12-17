@@ -1,18 +1,27 @@
-﻿# Transactional Outbox
+﻿# Transactional Outbox — ALP
 
-**Statut :** Draft
+## Principe
 
-## Objectif
+Quand un service doit modifier sa base et publier un message, il enregistre les deux opérations dans une même transaction locale :
 
-Pattern Outbox.
+1. Enregistrer les données métier du service.
+2. Enregistrer le message dans `outbox_messages`.
+3. Valider la transaction.
+4. Publier le message depuis un processus indépendant (background service).
+5. Marquer le message comme publié après confirmation (publisher confirm).
 
-## Détails
+## Avantages
 
-Documentation de OUTBOX PATTERN pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+- Évite les incohérences entre transaction PostgreSQL et publication RabbitMQ.
+- Assure la reprise après panne.
+- Garantit une publication contrôlée.
 
----
+## Implémentation
 
-*Document ALP — à valider avant implémentation.*
+- Ingestion Service : `OutboxPublisher` (toutes les 2 secondes).
+- Storage Service : `StorageOutboxPublisher` (toutes les 2 secondes).
+- Processing Service : publication directe (pas d'outbox, consommateur).
 
+## Reprise
 
-
+Le système peut reprendre les messages Outbox non publiés après une panne. Les messages PENDING sont republiés au prochain cycle.

@@ -1,18 +1,26 @@
-﻿# Gestion des secrets
+﻿# Gestion des secrets — ALP
 
-**Statut :** Draft
+## Principe
 
-## Objectif
+Les secrets ne sont jamais inclus dans le code source. Ils sont injectés via des variables d'environnement ou un gestionnaire de secrets.
 
-Secrets.
+## Environnements
 
-## Détails
+- **Development** : User Secrets (`dotnet user-secrets`).
+- **Staging/Production** : Key Vault, AWS Secrets Manager, ou variables d'environnement protégées.
 
-Documentation de SECRET MANAGEMENT pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+## Types de secrets
 
----
+- Clés JWT (`Jwt:Key`).
+- Mots de passe PostgreSQL.
+- Credentials RabbitMQ.
+- Clés de signature d'intégrité (`Integrity:SigningKey`).
+- Clés API des applications.
 
-*Document ALP — à valider avant implémentation.*
+## Bonnes pratiques
 
-
-
+- Ne jamais commiter de secrets.
+- Rotation régulière.
+- Accès minimal (principe du moindre privilège).
+- Audit des accès aux secrets.
+- Chiffrement au repos.

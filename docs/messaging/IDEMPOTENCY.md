@@ -1,18 +1,22 @@
-﻿# Idempotence
+﻿# Idempotence — ALP
 
-**Statut :** Draft
+## Principe
 
-## Objectif
+Chaque consommateur RabbitMQ conserve les identifiants des messages déjà traités. Une contrainte unique sur (consumer_name, message_id) permet d'éviter le traitement logique répété.
 
-Traitement idempotent.
+## Implémentation
 
-## Détails
+- Table `processed_messages` (consumer_name, message_id, processed_at).
+- Contrainte unique sur (consumer_name, message_id).
+- Vérification avant traitement dans chaque consumer.
 
-Documentation de IDEMPOTENCY pour la plateforme ALP. Ce document decrit les specifications, conventions et bonnes pratiques associees. Voir le cahier des charges et l'Architecture Design Document (ADD) pour le contexte complet.
+## Ingestion
 
----
+- Table `idempotency_keys` (application_id, event_id) avec contrainte unique.
+- Vérification avant acceptation.
 
-*Document ALP — à valider avant implémentation.*
+## Avantages
 
-
-
+- Évite les doublons logiques.
+- Permet la reprise après incident sans duplication.
+- Compatible avec la livraison at-least-once.
