@@ -34,6 +34,9 @@
   <Folder Name="/services/policy-service/src/">
     <Project Path="services/policy-service/src/Alp.Policy/Alp.Policy.csproj" />
   </Folder>
+  <Folder Name="/services/policy-service/tests/">
+    <Project Path="services/policy-service/tests/Alp.Policy.Tests/Alp.Policy.Tests.csproj" />
+  </Folder>
   <Folder Name="/services/processing-service/" />
   <Folder Name="/services/processing-service/src/">
     <Project Path="services/processing-service/src/Alp.Processing/Alp.Processing.csproj" />
