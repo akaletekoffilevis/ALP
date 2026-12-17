@@ -123,6 +123,32 @@ services:
       timeout: 5s
       retries: 5
 
+  processing-service:
+    build:
+      context: ./services/processing-service
+      dockerfile: Dockerfile
+    container_name: alp-processing-service
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__ProcessingDb: "Host=postgres;Port=5432;Database=alp_processing;Username=alp;Password=alp"
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: "5672"
+      RabbitMQ__Username: alp
+      RabbitMQ__Password: alp
+      RabbitMQ__VirtualHost: /alp
+    ports:
+      - "5105:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   pgdata:
   rabbitdata:
