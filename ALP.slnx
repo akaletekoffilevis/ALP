@@ -67,4 +67,7 @@
   <Folder Name="/services/tenant-service/src/">
     <Project Path="services/tenant-service/src/Alp.Tenant/Alp.Tenant.csproj" />
   </Folder>
+  <Folder Name="/services/tenant-service/tests/">
+    <Project Path="services/tenant-service/tests/Alp.Tenant.Tests/Alp.Tenant.Tests.csproj" />
+  </Folder>
 </Solution>
