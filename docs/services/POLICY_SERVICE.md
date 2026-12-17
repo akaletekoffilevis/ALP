@@ -1,52 +1,39 @@
-﻿# Policy Service
-
-**Statut :** Draft
-
-## Objectif
-
-Politiques d'audit.
+﻿# Policy Service — ALP
 
 ## Responsabilité
 
-_À compléter._
+Gérer les politiques d'audit applicables aux organisations, projets et applications.
 
 ## Périmètre métier
 
-_À compléter._
+- Création et versionnement de politiques.
+- Règles de collecte (types d'événements, sources, environnements).
+- Règles de masquage (champs à exclure).
+- Règles de rétention (durée de conservation).
+- Activation/désactivation de politiques.
 
 ## Dépendances
 
-_À compléter._
+- PostgreSQL (`alp_policy_db`)
 
 ## API
 
-_À compléter._
+| Méthode | Endpoint | Description |
+|---|---|---|
+| POST | `/api/v1/policies` | Créer une politique |
+| GET | `/api/v1/policies` | Lister les politiques |
+| GET | `/api/v1/policies/{id}` | Consulter une politique |
+| PUT | `/api/v1/policies/{id}` | Modifier une politique |
+| POST | `/api/v1/policies/{id}/activate` | Activer |
 
 ## Base de données
 
-_À compléter._
-
-## Événements RabbitMQ
-
-_À compléter._
-
-## Sécurité
-
-_À compléter._
-
-## Résilience
-
-_À compléter._
-
-## Tests
-
-_À compléter._
+Tables : `audit_policies`, `policy_versions`.
 
 ## Déploiement
 
-_À compléter._
+Port : 5104 (dev). Dockerfile multi-stage. Healthcheck `/health`.
 
----
+## Statut
 
-*Document ALP — à valider avant implémentation.*
-
+Implémenté et testé. Container healthy.
