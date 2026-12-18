@@ -57,6 +57,24 @@ using (var scope = app.Services.CreateScope())
             db.Roles.Add(new Alp.Identity.Domain.Entities.Role { Name = r, Description = r });
         db.SaveChanges();
     }
+
+    // Seed default admin user
+    if (!db.Users.Any(u => u.Email == "admin@alp.local"))
+    {
+        var adminRole = db.Roles.FirstOrDefault(r => r.Name == "Platform Super Admin");
+        var admin = new Alp.Identity.Domain.Entities.User
+        {
+            Email = "admin@alp.local",
+            DisplayName = "Admin ALP",
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin123!"),
+            Status = "ACTIVE",
+            EmailVerified = true
+        };
+        if (adminRole is not null)
+            admin.UserRoles.Add(new Alp.Identity.Domain.Entities.UserRole { UserId = admin.Id, RoleId = adminRole.Id });
+        db.Users.Add(admin);
+        db.SaveChanges();
+    }
 }
 
 app.Run();
