@@ -1,5 +1,5 @@
 import { Outlet, NavLink, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const navItems = [
   { path: "/dashboard", label: "Dashboard" },
@@ -16,16 +16,17 @@ export default function Layout() {
   const navigate = useNavigate();
   const [token, setToken] = useState(localStorage.getItem("token"));
 
+  useEffect(() => {
+    if (!token) navigate("/login");
+  }, [token, navigate]);
+
   const logout = () => {
     localStorage.removeItem("token");
     setToken(null);
     navigate("/login");
   };
 
-  if (!token) {
-    navigate("/login");
-    return null;
-  }
+  if (!token) return null;
 
   return (
     <div style={{ display: "flex", minHeight: "100vh" }}>
