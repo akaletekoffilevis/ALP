@@ -18,18 +18,24 @@ export default function Organizations() {
   return (
     <div>
       <h1>Organizations</h1>
-      <form onSubmit={create} style={{ marginBottom: 20, display: "flex", gap: 8 }}>
-        <input placeholder="Organization name" value={name} onChange={(e) => setName(e.target.value)} style={{ padding: 8, borderRadius: 6, border: "1px solid #ccc", flex: 1 }} />
-        <button type="submit" style={{ padding: "8px 16px", background: "#e94560", color: "#fff", border: "none", borderRadius: 6, cursor: "pointer" }}>Create</button>
-      </form>
-      <table style={{ width: "100%", borderCollapse: "collapse", background: "#fff", borderRadius: 8 }}>
-        <thead><tr><th style={{ padding: 8, textAlign: "left" }}>Name</th><th style={{ padding: 8, textAlign: "left" }}>Slug</th><th style={{ padding: 8, textAlign: "left" }}>Status</th></tr></thead>
-        <tbody>
-          {orgs.map((o: any) => (
-            <tr key={o.id}><td style={{ padding: 8 }}>{o.name}</td><td style={{ padding: 8 }}>{o.slug}</td><td style={{ padding: 8 }}>{o.status}</td></tr>
-          ))}
-        </tbody>
-      </table>
+      <p className="text-muted mb-16">Manage your organizations</p>
+      <div className="card" style={{ marginBottom: 20 }}>
+        <form onSubmit={create} className="flex gap-8">
+          <input className="input" placeholder="Organization name" value={name} onChange={(e) => setName(e.target.value)} style={{ flex: 1 }} required />
+          <button type="submit" className="btn btn-primary">Create</button>
+        </form>
+      </div>
+      <div className="card">
+        <table className="table">
+          <thead><tr><th>Name</th><th>Slug</th><th>Status</th></tr></thead>
+          <tbody>
+            {orgs.map((o: any) => (
+              <tr key={o.id}><td>{o.name}</td><td className="text-mono">{o.slug}</td><td><span className="badge badge-success">{o.status}</span></td></tr>
+            ))}
+          </tbody>
+        </table>
+        {orgs.length === 0 && <p style={{ padding: 16, color: "var(--text-muted)", textAlign: "center" }}>No organizations yet.</p>}
+      </div>
     </div>
   );
 }

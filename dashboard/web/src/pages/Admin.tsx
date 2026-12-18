@@ -11,17 +11,18 @@ export default function Admin() {
   return (
     <div>
       <h1>Administration</h1>
-      <div style={{ marginTop: 20, background: "#fff", padding: 20, borderRadius: 8 }}>
+      <p className="text-muted mb-16">Manage users and platform settings</p>
+      <div className="card">
         <h3>Users</h3>
-        <table style={{ width: "100%", borderCollapse: "collapse" }}>
-          <thead><tr><th style={{ padding: 8, textAlign: "left" }}>Email</th><th style={{ padding: 8, textAlign: "left" }}>Name</th><th style={{ padding: 8, textAlign: "left" }}>Status</th></tr></thead>
+        <table className="table mt-16">
+          <thead><tr><th>Email</th><th>Name</th><th>Status</th></tr></thead>
           <tbody>
             {users.map((u: any) => (
-              <tr key={u.id}><td style={{ padding: 8 }}>{u.email}</td><td style={{ padding: 8 }}>{u.displayName}</td><td style={{ padding: 8 }}>{u.status}</td></tr>
+              <tr key={u.id}><td>{u.email}</td><td>{u.displayName}</td><td><span className={`badge ${u.status === "ACTIVE" ? "badge-success" : "badge-danger"}`}>{u.status}</span></td></tr>
             ))}
           </tbody>
         </table>
-        {users.length === 0 && <p style={{ padding: 8, color: "#666" }}>No users loaded (requires auth).</p>}
+        {users.length === 0 && <p style={{ padding: 16, color: "var(--text-muted)", textAlign: "center" }}>No users loaded (requires auth).</p>}
       </div>
     </div>
   );

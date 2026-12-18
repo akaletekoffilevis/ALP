@@ -17,22 +17,34 @@ export default function AuditExplorer() {
   return (
     <div>
       <h1>Audit Explorer</h1>
-      <div style={{ marginBottom: 16, display: "flex", gap: 8 }}>
-        <input placeholder="Filter by action" value={action} onChange={(e) => setAction(e.target.value)} style={{ padding: 8, borderRadius: 6, border: "1px solid #ccc", flex: 1 }} />
-        <button onClick={load} style={{ padding: "8px 16px", background: "#e94560", color: "#fff", border: "none", borderRadius: 6, cursor: "pointer" }}>Search</button>
+      <p className="text-muted mb-16">Search and explore audit events</p>
+      <div className="card" style={{ marginBottom: 20 }}>
+        <div className="flex gap-8">
+          <input className="input" placeholder="Filter by action" value={action} onChange={(e) => setAction(e.target.value)} style={{ flex: 1 }} />
+          <button onClick={load} className="btn btn-primary">Search</button>
+        </div>
       </div>
-      <table style={{ width: "100%", borderCollapse: "collapse", background: "#fff", borderRadius: 8 }}>
-        <thead><tr><th style={{ padding: 8, textAlign: "left" }}>Action</th><th style={{ padding: 8, textAlign: "left" }}>Resource</th><th style={{ padding: 8, textAlign: "left" }}>Actor</th><th style={{ padding: 8, textAlign: "left" }}>Outcome</th><th style={{ padding: 8, textAlign: "left" }}>Time</th></tr></thead>
-        <tbody>
-          {events.map((e: any) => (
-            <tr key={e.id}><td style={{ padding: 8 }}>{e.action}</td><td style={{ padding: 8 }}>{e.resourceType}/{e.resourceId}</td><td style={{ padding: 8 }}>{e.actorId}</td><td style={{ padding: 8 }}>{e.outcome}</td><td style={{ padding: 8 }}>{new Date(e.occurredAt).toLocaleString()}</td></tr>
-          ))}
-        </tbody>
-      </table>
-      <div style={{ marginTop: 16, display: "flex", gap: 8, justifyContent: "center" }}>
-        <button onClick={() => setPage(Math.max(1, page - 1))} disabled={page <= 1} style={{ padding: "6px 12px" }}>Prev</button>
-        <span>Page {page} of {Math.ceil(total / 20)}</span>
-        <button onClick={() => setPage(page + 1)} disabled={page * 20 >= total} style={{ padding: "6px 12px" }}>Next</button>
+      <div className="card">
+        <table className="table">
+          <thead><tr><th>Action</th><th>Resource</th><th>Actor</th><th>Outcome</th><th>Time</th></tr></thead>
+          <tbody>
+            {events.map((e: any) => (
+              <tr key={e.id}>
+                <td><span className="badge badge-info">{e.action}</span></td>
+                <td className="text-mono">{e.resourceType}/{e.resourceId}</td>
+                <td>{e.actorId}</td>
+                <td><span className={`badge ${e.outcome === "SUCCESS" ? "badge-success" : "badge-danger"}`}>{e.outcome}</span></td>
+                <td className="text-muted">{new Date(e.occurredAt).toLocaleString()}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {events.length === 0 && <p style={{ padding: 16, color: "var(--text-muted)", textAlign: "center" }}>No events found.</p>}
+      </div>
+      <div style={{ marginTop: 16, display: "flex", gap: 8, justifyContent: "center", alignItems: "center" }}>
+        <button className="btn btn-secondary" onClick={() => setPage(Math.max(1, page - 1))} disabled={page <= 1}>Prev</button>
+        <span className="text-muted">Page {page} of {Math.max(1, Math.ceil(total / 20))}</span>
+        <button className="btn btn-secondary" onClick={() => setPage(page + 1)} disabled={page * 20 >= total}>Next</button>
       </div>
     </div>
   );
